@@ -10,6 +10,7 @@ nav:
   - Proposal: proposal.md
   - Team rules: team-rules.md
   - API: api.md
+  - Detection contract: detection-contract.md
 
 plugins:
   - search
