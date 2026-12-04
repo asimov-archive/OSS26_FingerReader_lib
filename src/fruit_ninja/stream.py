@@ -1,8 +1,10 @@
 """Read webcam frames on a background thread and keep only the latest one."""
 
 import threading
+from collections.abc import Callable
 
 import cv2
+import numpy as np
 
 
 class WebcamStream:
@@ -12,13 +14,13 @@ class WebcamStream:
     A stream that has been stopped cannot be started again; create a new one.
 
     Args:
-        src: Camera index or video source passed to ``cv2.VideoCapture``.
+        src: Camera index passed to ``cv2.VideoCapture``.
         capture_factory: Callable returning a capture object with ``read()``
             and ``release()``. Defaults to opening ``src`` with OpenCV.
             Tests pass a fake capture here.
     """
 
-    def __init__(self, src=0, capture_factory=None):
+    def __init__(self, src: int = 0, *, capture_factory: Callable[[], object] | None = None):
         self._capture_factory = capture_factory or (lambda: cv2.VideoCapture(src))
         self._frame = None
         self._frame_id = 0
@@ -26,7 +28,7 @@ class WebcamStream:
         self._stopped = threading.Event()
         self._thread = None
 
-    def start(self):
+    def start(self) -> "WebcamStream":
         """Open the capture and start the reader thread.
 
         Calling it again while running does nothing.
@@ -60,7 +62,7 @@ class WebcamStream:
         finally:
             cap.release()
 
-    def read(self):
+    def read(self) -> "np.ndarray | None":
         """Return a copy of the latest frame.
 
         Returns:
@@ -70,16 +72,18 @@ class WebcamStream:
             return None if self._frame is None else self._frame.copy()
 
     @property
-    def frame_id(self):
+    def frame_id(self) -> int:
         """int: Number of new frames received so far (0 before the first frame)."""
         with self._lock:
             return self._frame_id
 
-    def stop(self):
+    def stop(self) -> None:
         """Stop the reader thread and wait up to 1 second for it to end.
 
-        Safe to call before ``start()`` or more than once. The capture is
-        released by the thread itself when it ends.
+        Safe to call more than once or before ``start()`` (the stream then
+        cannot be started). The capture is released by the thread itself
+        when it ends; if the thread is still blocked after 1 second, the
+        capture is released later.
         """
         self._stopped.set()
         if self._thread is not None:
