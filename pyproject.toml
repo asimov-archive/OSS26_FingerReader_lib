@@ -27,6 +27,9 @@ Documentation = "https://asimov-archive.github.io/OSS26_FruitNinja/"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+fruit_ninja = ["models/hand_landmarker.task", "models/LICENSE", "models/NOTICE.md"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
