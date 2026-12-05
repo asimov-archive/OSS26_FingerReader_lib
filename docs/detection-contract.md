@@ -1,7 +1,7 @@
 # 레포 분리와 검출 API 계약
 
 이 문서는 레포 분리 결정(#32)과, 이 레포가 메인 레포에 내보내는 손 검출 결과의 형식을 정리한다.
-아직 구현되지 않은 부분(#35, #36)은 "확인 필요"로 표시한다.
+아직 정하지 않은 부분(#36)은 "확인 필요"로 표시한다.
 
 ## 1. 레포 분리 결정
 
@@ -67,8 +67,9 @@ with HandDetector(mode="video") as det:
 | dtype | `uint8` |
 | 색 순서 | **RGB** |
 
-- `WebcamStream.read()`는 이미 RGB로 바꾸고 좌우 반전(거울 모드)한 프레임을 준다(#35). 그대로 넣으면 된다.
-  (#35 구현 전이므로 구현 후 확인 필요)
+- `WebcamStream.read()`는 `uint8` `(H, W, 3)` RGB 프레임을 준다(#35). 그대로 넣으면 된다.
+  - 기본으로 좌우 반전(거울 모드)되어 있다. `WebcamStream(mirror=False)`로 끌 수 있다.
+  - 첫 프레임이 들어오기 전에는 `None`을 준다.
 - `cv2.imread`로 읽은 사진은 BGR이므로 바꿔서 넣는다: `cv2.cvtColor(img, cv2.COLOR_BGR2RGB)`
 - 검출기는 좌우 반전을 하지 않는다. 결과 좌표는 넣은 프레임 기준이다.
 
@@ -96,30 +97,42 @@ with HandDetector(mode="video") as det:
 
 ## 7. 사용 예제
 
-아래 예제는 아직 구현되지 않은 API를 쓴다. import 경로와 `WebcamStream.read()`의 반환 모양은
-#35·#36·#39 구현 후 확인 필요하다.
+import 경로는 #39(레포·패키지 이름 변경) 이후 바뀔 수 있다.
 
 ### 웹캠 루프
 
+`WebcamStream`은 두 가지를 따로 준다(#35).
+
+- `read()`: 최신 프레임의 복사본. 첫 프레임 전에는 `None`
+- `frame_id` 속성: 지금까지 받은 새 프레임 수. 첫 프레임 전에는 0
+
 같은 프레임을 두 번 검출하지 않도록 `frame_id`가 바뀐 새 프레임에만 `detect`를 호출한다.
+`frame_id`를 `read()`보다 **먼저** 읽어야 그 사이에 들어온 프레임을 건너뛰지 않는다.
+새 프레임이 없을 때는 잠깐 쉬어 CPU를 계속 쓰지 않게 한다.
 
 ```python
+import time
+
 from fruit_ninja import HandDetector, WebcamStream
 
 with WebcamStream() as stream, HandDetector(mode="video") as det:
-    last_id = None
+    last_id = 0
     while True:
-        frame_id, frame = stream.read()  # 반환 모양은 확인 필요
-        if frame is None or frame_id == last_id:
+        frame_id = stream.frame_id  # read()보다 먼저 읽는다
+        if frame_id == last_id:
+            time.sleep(0.005)
             continue
         last_id = frame_id
 
-        landmarks = det.detect(frame)
+        landmarks = det.detect(stream.read())
         if landmarks is None:
             continue
         x, y = landmarks[8]  # 검지 끝 (정규화 좌표)
         print(frame_id, x, y)
 ```
+
+카메라가 도중에 끊기면 오류가 나지 않고 `frame_id`가 더 이상 늘지 않는다.
+`frame_id`가 일정 시간 동안 늘지 않으면 카메라가 멈춘 것으로 본다.
 
 ### 사진 한 장
 
