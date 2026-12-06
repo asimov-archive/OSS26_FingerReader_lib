@@ -1,54 +1,89 @@
 # 팀 규칙(Team Rules)
 
+이 규칙은 라이브러리 레포(OSS26_FruitNinja)와 앱 레포(OSS26_FingerSlash)에 똑같이 적용한다.
+"반드시"로 적힌 항목을 어긴 PR은 머지하지 않는다.
+
+(These rules apply equally to the library repo and the app repo. A PR that breaks a "must" item is not merged.)
+
 ## 1. 풀 리퀘스트(PR) 규칙(Pull Request Rules)
 
-- PR 하나는 **기능 하나, 버그 수정 하나, 또는 특정 작업 하나**에만 집중한다.
-- PR은 작게 유지하며, 변경 줄 수는 **150줄 이하**를 권장한다.
-- PR이 이보다 크면 나눌 수 없는 이유를 설명한다.
-- 모든 PR에는 변경 내용과 테스트 방법을 간단히 적는다.
-- PR 제목과 설명은 **한국어**로 작성한다.
-- `main` 브랜치에 코드를 직접 push하지 않는다.
+- PR 하나는 **이슈 하나**에 대응한다. 기능 하나, 버그 수정 하나, 또는 특정 작업 하나에만 집중한다.
+- 변경 줄 수는 **150줄 이하**를 권장한다. 더 크면 나눌 수 없는 이유를 PR에 적는다.
+- 리뷰가 개발보다 느리면 PR을 쌓아서(stacked PR) 올린다. 아래 PR부터 순서대로 머지한다.
+- PR 제목과 설명은 **한국어**로 쓰고, 제목은 커밋 규칙의 `type: 설명` 형식을 따른다.
+- 모든 PR은 **PR 템플릿**(`.github/PULL_REQUEST_TEMPLATE.md`)의 항목을 모두 채운다. 해당 없는 항목은 "없음"으로 적고 지우지 않는다.
+- 모든 PR은 **반드시 이슈를 연결**한다.
+  - 이슈를 끝내는 PR: `Closes #번호`
+  - 이슈의 일부만 하는 PR: `Refs #번호`, 남은 작업을 PR에 적는다
+  - 연결할 이슈가 없으면 먼저 이슈를 만든다.
+  - 자동 닫힘은 `main`에 머지될 때만 동작한다. 쌓인 PR은 아래 PR이 머지되어 대상이 `main`으로 바뀐 뒤 닫힌다.
+- PR 설명에는 다음을 적는다.
+  - **무엇을** 바꿨는지, **왜** 바꿨는지(이슈의 요구사항)
+  - **테스트 방법**: 실행한 명령, 입력, 기대한 결과, 실제 결과
+  - 검토했다가 버린 다른 방법과 남은 질문(있으면)
+- 작성자는 PR을 올리기 전에 자기 diff를 한 줄씩 읽고, 모든 줄을 설명할 수 있어야 한다.
+- `main` 브랜치에 직접 push하지 않는다.
 
-- Each PR should focus on **one feature, one bug fix, or one specific task**.
-- Keep PRs small, ideally around **150 changed lines or fewer**.
-- If a PR is larger, explain why it cannot be split.
-- Every PR must include a brief description of the changes and how they were tested.
-- PR titles and descriptions should be written in **Korean**.
-- Do not push code directly to the `main` branch.
+- One PR maps to **one issue** and focuses on one feature, one fix, or one task.
+- Keep PRs to about **150 changed lines or fewer**. If larger, explain in the PR why it cannot be split.
+- If review is slower than development, stack PRs and merge them bottom-up.
+- Write PR titles and descriptions in **Korean**; the title uses the `type: description` commit format.
+- Every PR fills in every section of the **PR template**. Write "없음" for sections that do not apply; do not delete them.
+- Every PR **must link an issue**: `Closes #N` if it finishes the issue, `Refs #N` if it does part of it (list what remains). Create an issue first if none exists. Auto-close only happens on merge into `main`.
+- The description states **what** changed, **why** (the issue requirement), **how it was tested** (command, input, expected result, actual result), and rejected alternatives or open questions if any.
+- The author reads every line of their own diff before opening the PR and can explain every line.
+- Do not push directly to `main`.
 
 ## 2. 코드 리뷰 규칙(Code Review Rules)
 
-- 모든 PR은 머지 전에 **다른 팀원 최소 1명의 승인**을 받아야 한다.
-- 리뷰어는 **48시간 이내**에 피드백을 준다.
-- 해결되지 않은 치명적 문제, 실패한 테스트, 머지 충돌이 있는 PR은 머지할 수 없다.
+- 모든 PR은 머지 전에 **작성자가 아닌 팀원 최소 1명의 승인**을 받아야 한다. 승인은 사람이 한다. AI 리뷰는 참고용이다.
+- 리뷰어는 **48시간 이내**에 피드백을 준다. 못 하면 팀에 알리고 다른 리뷰어를 요청한다.
+- 리뷰어는 다음을 확인한다.
+  1. 이슈의 요구사항을 **모두**, 그리고 **그것만** 했는가
+  2. 테스트나 실행 결과 같은 **확인 가능한 근거**가 있는가 (필요하면 직접 실행한다)
+  3. 코드와 문서(docstring, README)를 팀원이 이해할 수 있는가
+- 리뷰 코멘트는 아래 접두어를 붙이고, 특정 줄이나 동작을 가리키며 **왜** 문제인지 적는다.
+  - `blocking:` 머지 전에 반드시 고칠 것
+  - `question:` 이유 설명 요청
+  - `suggestion:` 개선 제안 (선택)
+  - `nit:` 사소한 다듬기 (선택)
+- 승인할 때는 **무엇을 확인했는지** 한두 줄로 적는다. 예: "pytest 통과 확인, 빈 리스트 입력도 직접 실행해 봄"
+- 작성자는 모든 코멘트에 답하고, 수정은 같은 브랜치에 push한 뒤 재리뷰를 요청한다.
+- 리뷰어는 수정된 diff를 다시 확인한 뒤 승인한다.
+- 같은 문제로 **두 번 주고받아도 합의가 안 되면** 세 번째 팀원을 리뷰에 부른다.
+- 해결되지 않은 `blocking:` 코멘트, 실패한 테스트, 머지 충돌이 있으면 머지하지 않는다.
 - 리뷰어는 건설적이고 정중하게 피드백한다.
-- 작성자는 머지 전에 머지를 막는 코멘트(blocking comment)를 모두 해결한다.
 
-- Every PR requires **at least one approval from another team member** before merging.
-- Reviewers should provide feedback within **48 hours**.
-- A PR cannot be merged if it has unresolved critical issues, failing tests, or merge conflicts.
-- Reviewers should give constructive and respectful feedback.
-- The author must address blocking comments before merging.
+- Every PR needs **at least one approval from a team member other than the author**. A person approves; AI review is advisory only.
+- Reviewers respond within **48 hours**, or tell the team and ask for another reviewer.
+- Reviewers check: (1) does it do all of the issue and only that, (2) is there verifiable evidence (run it if needed), (3) can a teammate understand the code and docs.
+- Review comments use a prefix (`blocking:`, `question:`, `suggestion:`, `nit:`), point to a specific line or behavior, and say why it matters.
+- An approval states in one or two lines what was checked.
+- The author replies to every comment, pushes fixes to the same branch, and requests re-review. The reviewer checks the new diff before approving.
+- After two unresolved rounds on the same point, invite a third teammate.
+- No merge with unresolved `blocking:` comments, failing tests, or merge conflicts.
+- Give constructive and respectful feedback.
 
 ## 3. 머지 규칙(Merge Rules)
 
 - 승인을 받은 뒤 머지는 PR 작성자가 아닌 다른 팀원이 한다.
-- 커밋 기록을 깔끔하게 유지하기 위해 **Squash and Merge**를 사용한다.
-- 머지 후에는 기능 브랜치를 삭제한다.
-- `main` 브랜치는 항상 안정적인 상태로 유지한다.
-- `main`에 절대 force-push하지 않는다.
+- **Squash and Merge**를 사용한다. 머지 담당자는 커밋 제목과 본문을 5번 규칙에 맞게 정리한다.
+- 머지 후에는 기능 브랜치를 삭제하고, 모두 `git switch main && git pull`로 최신 상태를 받는다.
+- `main` 브랜치는 항상 안정적인 상태로 유지하고, 절대 force-push하지 않는다.
+- 두 레포 모두 `main` 브랜치 보호를 켠다: PR 필수, 승인 1명 필수, 우회 금지(관리자 포함), force-push 차단.
 
-- After approval, a team member other than the PR author merges the PR.
-- Use **Squash and Merge** to maintain a clean commit history.
-- Delete the feature branch after merging.
-- The `main` branch must always remain stable.
-- Never force-push to `main`.
+- After approval, a team member other than the author merges.
+- Use **Squash and Merge**; the merger edits the commit title and body to follow rule 5.
+- Delete the branch after merging; everyone runs `git switch main && git pull`.
+- Keep `main` stable and never force-push to it.
+- Both repos protect `main`: require a PR, require 1 approval, no bypass (admins included), block force pushes.
 
 ## 4. 브랜치 이름 규칙(Branch Naming Rules)
 
-브랜치 이름은 아래 형식으로 통일한다.
+- 브랜치 하나는 이슈 하나를 다룬다. 항상 최신 `main`에서 만든다 (쌓인 PR은 아래 브랜치에서).
+- 이름은 아래 형식으로 통일한다.
 
-(Use consistent branch names.)
+(One branch per issue, created from the latest `main`, or from the branch below for stacked PRs.)
 
 - `feature/description` — 새 기능(New features)
 - `fix/description` — 버그 수정(Bug fixes)
@@ -57,6 +92,9 @@
 - `chore/description` — 유지보수 작업(Maintenance tasks)
 
 예시(Example): `feature/user-login`
+
+- 다른 사람이 이미 받았을 수 있는 커밋(push한 커밋)은 rebase하지 않는다.
+- (Do not rebase commits you have already pushed.)
 
 ## 5. 커밋 메시지 규칙(Commit Message Rules)
 
@@ -107,44 +145,125 @@
 
 - Squash and Merge 시 `main`에 남는 커밋 메시지는 **PR 제목**과 머지 담당자가 입력한 본문이다.
 - 따라서 PR 제목도 `type: 설명` 형식을 따르고, 머지 담당자는 위 본문 규칙에 맞게 본문을 정리해 머지한다.
+- 본문 끝에 `Closes #번호` 또는 `Refs #번호`를 남긴다.
 
 - With Squash and Merge, the commit on `main` uses the **PR title** and the body entered by the person merging.
 - PR titles must therefore follow the `type: description` format, and the merger should edit the body to follow the rules above.
+- Keep `Closes #N` or `Refs #N` at the end of the body.
 
-## 6. 팀 소통 규칙(Team Communication Rules)
+## 6. 이슈 규칙(Issue Rules)
+
+- 이슈 하나는 작업 하나다 (버그 하나, 기능 하나, 질문 하나). 이슈 템플릿을 사용한다.
+- 제목은 목록만 보고도 알 수 있게 한 줄로 쓴다. "버그", "수정" 같은 제목은 쓰지 않는다.
+- 버그 이슈: 기대 동작, 실제 동작, 재현 방법, 환경(OS, Python 버전)
+- 기능 이슈: 해결할 문제를 먼저, 그다음 제안하는 변경, 완료 조건
+- 만들 때 담당자(assignee)와 라벨(bug, enhancement, documentation, question)을 지정한다.
+- 다른 레포의 이슈는 `owner/repo#번호`로 연결한다.
+
+- One issue is one unit of work. Use the issue templates.
+- The title is understandable from the list alone.
+- Bug: expected behavior, actual behavior, steps to reproduce, environment. Feature: the problem first, then the proposed change and the done condition.
+- Set an assignee and a label when opening it.
+- Link issues across repos with `owner/repo#N`.
+
+## 7. 팀 소통 규칙(Team Communication Rules)
 
 - 일상적인 소통과 간단한 질문은 **카카오톡**을 사용한다.
 - 작업, 버그, 기능 요청은 **GitHub Issues**로 관리한다.
-- 중요한 기술적 결정은 GitHub Issues나 PR 토론에 기록한다.
-- 작업이 늦어지거나 막히면 최대한 빨리 팀에 알린다.
+- 카카오톡에서 정한 기술적 결정은 관련 이슈나 PR에 요약해 남긴다. GitHub에 없는 결정은 결정이 아니다.
+- 작업이 늦어지거나 막히면 최대한 빨리 팀에 알리고, 해당 이슈에도 적는다.
 
 - Use **KakaoTalk** for daily communication and quick questions.
 - Use **GitHub Issues** to track tasks, bugs, and feature requests.
-- Important technical decisions must be documented in GitHub Issues or PR discussions.
-- Inform the team as early as possible if a task is delayed or blocked.
+- Summarize any technical decision made on KakaoTalk in the related issue or PR.
+- Tell the team as early as possible if a task is delayed or blocked, and note it on the issue.
 
-## 7. AI 사용 규칙(AI Usage Rules)
+## 8. AI 사용 규칙(AI Usage Rules)
 
-- **수업에서 정한 AI 사용 공개 요건**을 따른다.
-- 코드, 문서, 테스트에 AI 도움을 받았다면 수업 요건에 맞게 명확히 밝힌다.
-- AI를 활용한 PR에는 사용한 AI 도구, 사용 목적, 결과 검증 방법을 적는다.
-- AI가 생성한 코드는 제출자가 직접 검토하고, 이해하고, 테스트해야 한다.
-- 동작을 이해하지 못한 AI 생성 결과물은 절대 제출하지 않는다.
-- 민감한 정보, 인증 정보, 비공개 프로젝트 데이터를 AI 도구와 공유하지 않는다.
+- **모든 PR**에 `AI 사용 공개` 항목을 쓴다. AI를 쓰지 않았으면 "없음"이라고 쓴다. 비워 두지 않는다.
+  (수업 규칙: 빈 항목은 해당 PR 작성자 기여 0점, 팀 점수 감점)
+- 아래 네 가지를 두세 줄로 적는다. "ChatGPT 사용"처럼 쓰면 빈 항목으로 본다.
+  - **도구**: 어떤 AI, 어떤 제품
+  - **위치**: 파일, 함수, 줄 범위
+  - **방식**: 생성, 자동완성, 리팩터링, 설명, 리뷰 중 무엇
+  - **직접 한 것**: 내가 고치거나 지우거나 확인한 것
+- 코드 생성 없이 설명만 받은 경우도 적는다.
+- AI가 만든 코드는 제출자가 직접 검토하고, 이해하고, 테스트한다. 설명할 수 없는 코드는 제출하지 않는다.
+- AI가 쓴 함수는 실제로 쓰는 라이브러리 버전에 그 함수가 있는지 확인한다.
+- PR 승인은 사람만 한다.
+- 민감한 정보, 인증 정보, 비공개 데이터를 AI 도구와 공유하지 않는다.
 
-- Follow the **AI disclosure requirements specified by the course**.
-- Clearly disclose any AI assistance used in code, documentation, or tests, as required by the course.
-- For AI-assisted PRs, identify the AI tool, what it was used for, and how the result was verified.
-- All AI-generated code must be reviewed, understood, and tested by the person submitting it.
-- Never submit AI-generated content without understanding its functionality.
-- Do not share sensitive information, credentials, or private project data with AI tools.
+- **Every PR** has an `AI 사용 공개` section. Write "없음" if no AI was used; never leave it blank.
+- State four facts in two or three lines: **tool**, **where** (files, functions, lines), **how** (generated, completed, refactored, explained, reviewed), and **what you changed or verified yourself**. "Used ChatGPT" counts as blank.
+- Explanation-only use is also disclosed.
+- The submitter reviews, understands, and tests all AI output. Never submit code you cannot explain.
+- Check that functions the AI used exist in the library version we actually use.
+- Only people approve PRs.
+- Never share sensitive information, credentials, or private data with AI tools.
 
-## 8. 동의 및 개정(Agreement and Updates)
+## 9. 보안과 파일 규칙(Security and File Rules)
+
+- 토큰, 비밀번호, API 키(TestPyPI 토큰 포함)는 레포, 커밋, PR, 이슈, **카카오톡** 어디에도 올리지 않는다. 비밀번호 관리자에 보관한다.
+- 키가 한 번이라도 올라가면 지우는 것으로는 부족하다. 즉시 폐기하고 새로 발급한 뒤 팀에 알린다.
+- 생성된 파일(`.venv/`, `dist/`, `build/`, `site/`, `__pycache__/`, `*.egg-info/`)과 편집기 설정은 커밋하지 않는다. `.gitignore`에 넣는다.
+- 큰 데이터, 영상, 모델 파일은 커밋하지 않는다. 필요한 샘플 입력만 작게 넣는다.
+
+- Never put tokens, passwords, or API keys (including the TestPyPI token) in the repo, commits, PRs, issues, or **KakaoTalk**.
+- If a key is ever pushed, deleting it is not enough: revoke it, issue a new one, and tell the team.
+- Never commit generated files or editor settings; keep them in `.gitignore`.
+- Do not commit large data, video, or model files; only small sample inputs.
+
+## 10. 두 레포와 의존성 규칙(Two Repos and Dependencies)
+
+- 처리 코드(손 인식, 좌표 변환 등)는 **라이브러리 레포에만** 둔다. 앱 레포는 라이브러리를 `pip install`해서 import한다. 파일을 복사하지 않는다.
+- 앱에 필요한 기능이 라이브러리에 없으면 라이브러리 레포에 이슈를 만들고, 앱 이슈에서 `owner/repo#번호`로 연결한다.
+- 새 의존성을 추가할 때는 `pyproject.toml`의 `dependencies`(최소 버전 `>=`)와 README 의존성 섹션(라이선스 포함)을 같은 PR에서 고친다.
+- GPL 계열 의존성은 머지 전에 교수님과 상의한다. 가능하면 MIT, BSD, Apache 라이선스 대안을 쓴다.
+
+- Processing code lives **only in the library repo**. The app installs the library with `pip install` and imports it; never copy its files.
+- If the app needs something the library lacks, open a library issue and link it from the app issue.
+- A new dependency updates `pyproject.toml` (`>=` minimum version) and the README dependency section (with its license) in the same PR.
+- Talk to the instructor before merging any GPL dependency.
+
+## 11. 테스트와 문서 규칙(Tests and Documentation)
+
+- 라이브러리의 공개 함수를 추가하거나 동작을 바꾸는 PR은 **같은 PR에** pytest 테스트를 넣는다.
+  - 최소: docstring 예시(정상 입력) 하나
+  - 권장: 경계 입력 하나, docstring `Raises`에 적은 예외마다 `pytest.raises` 하나
+  - 테스트는 `tmp_path`를 쓰고 레포 안에 파일을 만들지 않는다.
+- 앱 레포는 화면 없이 실행할 수 있는 부분을 테스트한다.
+- 모든 공개 함수는 Google 형식 docstring(요약, Args, Returns, Raises, Examples)을 가진다.
+- 동작이 바뀌면 docstring과 README를 같은 PR에서 고친다.
+- PR을 올리기 전에 `pytest`를 로컬에서 실행하고 결과를 PR에 적는다. CI가 있으면 초록색일 때만 머지한다.
+
+- A PR that adds or changes a public library function includes pytest tests in the **same PR**: at least the docstring example; ideally one boundary input and one `pytest.raises` per `Raises` entry. Tests use `tmp_path`.
+- The app repo tests what can run without a display.
+- Every public function has a Google-style docstring.
+- When behavior changes, update the docstring and README in the same PR.
+- Run `pytest` locally before opening the PR and paste the result. If CI exists, merge only when it is green.
+
+## 12. 릴리스 규칙(Release Rules)
+
+- 버전은 `MAJOR.MINOR.PATCH`(0.y.z부터)를 따르고, `pyproject.toml`의 버전 변경은 PR로 한다.
+- `pyproject.toml` 버전, Git 태그(`v` + 버전), TestPyPI 버전은 항상 같은 숫자다.
+- 태그와 업로드는 팀장이 한다. 순서: `main`에서 테스트 통과 → 태그 push → GitHub Release(자동 생성 노트) → `dist/` 다시 빌드 후 업로드.
+- 업로드 후 다른 팀원이 새 가상환경에서 그 버전을 설치하고 README 예제를 실행해 확인한다.
+- 앱 레포는 확인된 라이브러리 버전을 최소 버전으로 지정한다.
+
+- Versions follow `MAJOR.MINOR.PATCH` (starting at 0.y.z); version bumps go through a PR.
+- The `pyproject.toml` version, the Git tag (`v` + version) and the TestPyPI version are always identical.
+- The team leader tags and uploads: tests pass on `main` → push tag → GitHub Release with generated notes → rebuild `dist/` and upload.
+- Another member installs that version in a fresh venv and runs the README example.
+- The app pins the verified library version as its minimum.
+
+## 13. 동의 및 개정(Agreement and Updates)
 
 - 이 규칙은 팀원 전원이 동의한 뒤에 적용한다.
-- 규칙을 바꿀 때는 PR을 통해 팀이 논의하고 승인한다.
+- 규칙을 바꿀 때는 PR을 통해 논의하고, **팀원 전원**이 PR에 승인하거나 동의 코멘트를 남긴 뒤 머지한다.
+- 규칙은 라이브러리 레포의 이 파일이 원본이다. 바뀌면 앱 레포의 사본도 같은 날 맞춘다.
 - 이 규칙은 모든 팀원에게 똑같이 적용된다.
 
 - All team members must agree on these rules before adoption.
-- Changes to the rules should be discussed and approved by the team through a PR.
+- Rule changes go through a PR and are merged only after **every member** approves or comments agreement.
+- This file in the library repo is the source; update the app repo's copy the same day.
 - These rules apply equally to every team member.
