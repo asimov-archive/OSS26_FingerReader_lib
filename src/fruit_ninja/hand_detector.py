@@ -1,5 +1,6 @@
 """Hand landmark detection with the MediaPipe Tasks Hand Landmarker."""
 
+import numbers
 import os
 import time
 from pathlib import Path
@@ -106,10 +107,11 @@ class HandDetector:
             not clipped.
 
         Raises:
-            TypeError: If ``frame`` is not a numpy array.
-            ValueError: If ``frame`` has the wrong shape or dtype, or an
-                explicit ``timestamp_ms`` is not larger than the last one in
-                ``"video"`` mode.
+            TypeError: If ``frame`` is not a numpy array, or ``timestamp_ms``
+                is not an integer in ``"video"`` mode.
+            ValueError: If ``frame`` has the wrong shape or dtype, has zero
+                height or width, or an explicit ``timestamp_ms`` is not
+                larger than the last one in ``"video"`` mode.
             RuntimeError: If the detector has been closed.
         """
         if self._landmarker is None:
@@ -118,6 +120,9 @@ class HandDetector:
             raise TypeError(f"frame must be a numpy array, got {type(frame).__name__}")
         if frame.ndim != 3 or frame.shape[2] != 3:
             raise ValueError(f"frame must have shape (H, W, 3), got {frame.shape}")
+        if frame.shape[0] == 0 or frame.shape[1] == 0:
+            # MediaPipe에 넘기면 그래프가 오류 상태가 되어 close()까지 실패한다.
+            raise ValueError(f"frame must not be empty, got {frame.shape}")
         if frame.dtype != np.uint8:
             raise ValueError(f"frame dtype must be uint8, got {frame.dtype}")
 
@@ -143,9 +148,17 @@ class HandDetector:
             one. It is saved as the new last timestamp.
 
         Raises:
+            TypeError: If ``timestamp_ms`` is not ``None`` or an integer.
             ValueError: If an explicit ``timestamp_ms`` is not larger than
                 the last one.
         """
+        if timestamp_ms is not None:
+            # float를 저장하면 이후 자동 값까지 float가 되어 MediaPipe 호출이 계속 실패한다.
+            if isinstance(timestamp_ms, bool) or not isinstance(timestamp_ms, numbers.Integral):
+                raise TypeError(
+                    f"timestamp_ms must be an int, got {type(timestamp_ms).__name__}"
+                )
+            timestamp_ms = int(timestamp_ms)
         last = self._last_timestamp_ms
         if timestamp_ms is None:
             timestamp_ms = int(time.monotonic() * 1000)
@@ -161,9 +174,9 @@ class HandDetector:
 
     def close(self) -> None:
         """Release the detector. Calling it again does nothing."""
-        if self._landmarker is not None:
-            self._landmarker.close()
-            self._landmarker = None
+        landmarker, self._landmarker = self._landmarker, None
+        if landmarker is not None:
+            landmarker.close()
 
     def __enter__(self) -> "HandDetector":
         """Return this detector for use in a ``with`` block."""
