@@ -13,14 +13,14 @@
 - PR 제목과 설명은 **한국어**로 쓰고, 제목은 커밋 규칙의 `type: 설명` 형식을 따른다.
 - 모든 PR은 **PR 템플릿**(`.github/PULL_REQUEST_TEMPLATE.md`)의 항목을 모두 채운다. 해당 없는 항목은 "없음"으로 적고 지우지 않는다.
 - 모든 PR은 **반드시 이슈를 연결**한다.
-  - 이슈를 끝내는 PR: `Closes #번호`
-  - 이슈의 일부만 하는 PR: `Refs #번호`, 남은 작업을 PR에 적는다
-  - 연결할 이슈가 없으면 먼저 이슈를 만든다.
-  - 자동 닫힘은 `main`에 머지될 때만 동작한다. 쌓인 PR은 아래 PR이 머지되어 대상이 `main`으로 바뀐 뒤 닫힌다.
+    - 이슈를 끝내는 PR: `Closes #번호`
+    - 이슈의 일부만 하는 PR: `Refs #번호`, 남은 작업을 PR에 적는다
+    - 연결할 이슈가 없으면 먼저 이슈를 만든다.
+    - 자동 닫힘은 `main`에 머지될 때만 동작한다. 쌓인 PR은 아래 PR이 머지되어 대상이 `main`으로 바뀐 뒤 닫힌다.
 - PR 설명에는 다음을 적는다.
-  - **무엇을** 바꿨는지, **왜** 바꿨는지(이슈의 요구사항)
-  - **테스트 방법**: 실행한 명령, 입력, 기대한 결과, 실제 결과
-  - 검토했다가 버린 다른 방법과 남은 질문(있으면)
+    - **무엇을** 바꿨는지, **왜** 바꿨는지(이슈의 요구사항)
+    - **테스트 방법**: 실행한 명령, 입력, 기대한 결과, 실제 결과
+    - 검토했다가 버린 다른 방법과 남은 질문(있으면)
 - 작성자는 PR을 올리기 전에 자기 diff를 한 줄씩 읽고, 모든 줄을 설명할 수 있어야 한다.
 - `main` 브랜치에 직접 push하지 않는다.
 
@@ -39,14 +39,14 @@
 - 모든 PR은 머지 전에 **작성자가 아닌 팀원 최소 1명의 승인**을 받아야 한다. 승인은 사람이 한다. AI 리뷰는 참고용이다.
 - 리뷰어는 **48시간 이내**에 피드백을 준다. 못 하면 팀에 알리고 다른 리뷰어를 요청한다.
 - 리뷰어는 다음을 확인한다.
-  1. 이슈의 요구사항을 **모두**, 그리고 **그것만** 했는가
-  2. 테스트나 실행 결과 같은 **확인 가능한 근거**가 있는가 (필요하면 직접 실행한다)
-  3. 코드와 문서(docstring, README)를 팀원이 이해할 수 있는가
+    1. 이슈의 요구사항을 **모두**, 그리고 **그것만** 했는가
+    2. 테스트나 실행 결과 같은 **확인 가능한 근거**가 있는가 (필요하면 직접 실행한다)
+    3. 코드와 문서(docstring, README)를 팀원이 이해할 수 있는가
 - 리뷰 코멘트는 아래 접두어를 붙이고, 특정 줄이나 동작을 가리키며 **왜** 문제인지 적는다.
-  - `blocking:` 머지 전에 반드시 고칠 것
-  - `question:` 이유 설명 요청
-  - `suggestion:` 개선 제안 (선택)
-  - `nit:` 사소한 다듬기 (선택)
+    - `blocking:` 머지 전에 반드시 고칠 것
+    - `question:` 이유 설명 요청
+    - `suggestion:` 개선 제안 (선택)
+    - `nit:` 사소한 다듬기 (선택)
 - 승인할 때는 **무엇을 확인했는지** 한두 줄로 적는다. 예: "pytest 통과 확인, 빈 리스트 입력도 직접 실행해 봄"
 - 작성자는 모든 코멘트에 답하고, 수정은 같은 브랜치에 push한 뒤 재리뷰를 요청한다.
 - 리뷰어는 수정된 diff를 다시 확인한 뒤 승인한다.
@@ -105,6 +105,7 @@
 (The first line uses the format `type: short description`. Keep the `type` prefix in English, and write the description in **Korean**, short and clear.)
 
 예시(Examples):
+
 - `feat: 로그인 기능 추가`
 - `fix: 로그인 오류 수정`
 - `docs: README 업데이트`
@@ -117,15 +118,15 @@
 - `feat`, `fix`, `refactor` 커밋은 **본문을 반드시 쓴다.** `docs`, `test`, `chore`는 변경이 작으면 첫 줄만 써도 된다.
 - 첫 줄 다음에 빈 줄을 하나 두고 본문을 쓴다.
 - 본문에는 다음을 적는다.
-  - **변경 파일**: 생성·수정·삭제한 파일 경로와, 무엇을 어떻게 바꿨는지
-  - **함수 요약** (함수를 추가하거나 동작을 바꾼 경우): 입력, 출력, 예외
+    - **변경 파일**: 생성·수정·삭제한 파일 경로와, 무엇을 어떻게 바꿨는지
+    - **함수 요약** (함수를 추가하거나 동작을 바꾼 경우): 입력, 출력, 예외
 - 본문은 한국어로 쓰고, 한 줄은 72자 이내를 권장한다.
 
 - `feat`, `fix`, and `refactor` commits **must include a body.** For small `docs`, `test`, and `chore` changes, the first line alone is enough.
 - Leave one blank line after the first line, then write the body.
 - The body must include:
-  - **Changed files**: paths of files created, updated, or deleted, and what was changed and how
-  - **Function summary** (when a function is added or its behavior changes): inputs, outputs, and exceptions
+    - **Changed files**: paths of files created, updated, or deleted, and what was changed and how
+    - **Function summary** (when a function is added or its behavior changes): inputs, outputs, and exceptions
 - Write the body in Korean, keeping lines under about 72 characters.
 
 예시(Example):
@@ -183,10 +184,10 @@
 - **모든 PR**에 `AI 사용 공개` 항목을 쓴다. AI를 쓰지 않았으면 "없음"이라고 쓴다. 비워 두지 않는다.
   (수업 규칙: 빈 항목은 해당 PR 작성자 기여 0점, 팀 점수 감점)
 - 아래 네 가지를 두세 줄로 적는다. "ChatGPT 사용"처럼 쓰면 빈 항목으로 본다.
-  - **도구**: 어떤 AI, 어떤 제품
-  - **위치**: 파일, 함수, 줄 범위
-  - **방식**: 생성, 자동완성, 리팩터링, 설명, 리뷰 중 무엇
-  - **직접 한 것**: 내가 고치거나 지우거나 확인한 것
+    - **도구**: 어떤 AI, 어떤 제품
+    - **위치**: 파일, 함수, 줄 범위
+    - **방식**: 생성, 자동완성, 리팩터링, 설명, 리뷰 중 무엇
+    - **직접 한 것**: 내가 고치거나 지우거나 확인한 것
 - 코드 생성 없이 설명만 받은 경우도 적는다.
 - AI가 만든 코드는 제출자가 직접 검토하고, 이해하고, 테스트한다. 설명할 수 없는 코드는 제출하지 않는다.
 - AI가 쓴 함수는 실제로 쓰는 라이브러리 버전에 그 함수가 있는지 확인한다.
@@ -228,9 +229,9 @@
 ## 11. 테스트와 문서 규칙(Tests and Documentation)
 
 - 라이브러리의 공개 함수를 추가하거나 동작을 바꾸는 PR은 **같은 PR에** pytest 테스트를 넣는다.
-  - 최소: docstring 예시(정상 입력) 하나
-  - 권장: 경계 입력 하나, docstring `Raises`에 적은 예외마다 `pytest.raises` 하나
-  - 테스트는 `tmp_path`를 쓰고 레포 안에 파일을 만들지 않는다.
+    - 최소: docstring 예시(정상 입력) 하나
+    - 권장: 경계 입력 하나, docstring `Raises`에 적은 예외마다 `pytest.raises` 하나
+    - 테스트는 `tmp_path`를 쓰고 레포 안에 파일을 만들지 않는다.
 - 앱 레포는 화면 없이 실행할 수 있는 부분을 테스트한다.
 - 모든 공개 함수는 Google 형식 docstring(요약, Args, Returns, Raises, Examples)을 가진다.
 - 동작이 바뀌면 docstring과 README를 같은 PR에서 고친다.
