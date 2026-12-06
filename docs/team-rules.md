@@ -29,9 +29,11 @@
 
 ## 1. 풀 리퀘스트(PR) 규칙(Pull Request Rules)
 
-- PR 하나는 **이슈 하나**에 대응한다. 기능 하나, 버그 수정 하나, 또는 특정 작업 하나에만 집중한다.
+- PR 하나는 **이슈 하나를 주로 다룬다**. 기능 하나, 버그 수정 하나, 또는 특정 작업 하나에만 집중한다.
 - PR 변경 줄 수는 **150줄 이하**로 한다(추가+삭제, GitHub Files changed 기준).
 - 150줄 초과는 특수한 경우만 허용한다: 자동 생성 파일, 파일 이동·이름 변경, 에셋·데이터 파일, 나눌 수 없는 규칙·설정 변경. PR 본문 `크기 예외:`에 이유를 적고, 리뷰어가 나눌 수 있다고 보면 나눈다.
+- 한 사람이 동시에 열어 둘 수 있는 PR은 **최대 3개**다(쌓인 PR 포함). 3개가 열려 있으면 새 PR을 올리기 전에 다른 팀원의 PR을 먼저 리뷰한다.
+- PR을 올리면 **카카오톡에 리뷰를 요청**한다: PR 링크와 무엇을 하는지 한두 줄. 48시간 안에 리뷰가 없으면 다시 알리고 다른 리뷰어를 요청한다.
 - 리뷰가 개발보다 느리면 PR을 쌓아서(stacked PR) 올린다. 아래 PR부터 순서대로 머지한다.
 - PR 제목과 설명은 **한국어**로 쓰고, 제목은 커밋 규칙의 `type: 설명` 형식을 따른다.
 - 모든 PR은 **PR 템플릿**(`.github/PULL_REQUEST_TEMPLATE.md`)의 항목을 모두 채운다. 해당 없는 항목은 "없음"으로 적고 지우지 않는다.
@@ -45,9 +47,11 @@
 - 작성자는 PR을 올리기 전에 자기 diff를 한 줄씩 읽고, 모든 줄을 설명할 수 있어야 한다.
 - `main` 브랜치에 직접 push하지 않는다(섹션 0 예외 제외).
 
-- One PR maps to **one issue** and focuses on one feature, one fix, or one task.
+- One PR **mainly addresses one issue** and focuses on one feature, one fix, or one task.
 - A PR changes **150 lines or fewer** (additions + deletions, as counted in GitHub's Files changed).
 - More than 150 lines is allowed only in special cases: generated files, file moves or renames, asset or data files, and rule or config changes that cannot be split. Give the reason under `크기 예외:` in the PR description; if a reviewer thinks it can be split, split it.
+- One person can have **at most 3 open PRs** at a time (stacked PRs included). With 3 open, review a teammate's PR before opening a new one.
+- After opening a PR, **request a review on KakaoTalk** with the PR link and one or two lines on what it does. If there is no review within 48 hours, remind the team and ask for another reviewer.
 - If review is slower than development, stack PRs and merge them bottom-up.
 - Write PR titles and descriptions in **Korean**; the title uses the `type: description` commit format.
 - Every PR fills in every section of the **PR template**. Write "없음" for sections that do not apply; do not delete them.
