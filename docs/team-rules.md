@@ -5,6 +5,14 @@
 
 (These rules apply equally to the library repo and the app repo. A PR that breaks a "must" item is not merged.)
 
+## 0. 작업 흐름(Workflow)
+
+모든 변경은 아래 순서를 따른다. `main`에 들어가는 길은 PR뿐이고, PR은 반드시 이슈에서 시작한다.
+
+이슈 → 브랜치 → 커밋 → PR(이슈 연결) → 리뷰·승인 → Squash and Merge
+
+(Every change follows this order. The only way into `main` is a PR, and every PR starts from an issue.)
+
 ## 1. 풀 리퀘스트(PR) 규칙(Pull Request Rules)
 
 - PR 하나는 **이슈 하나**에 대응한다. 기능 하나, 버그 수정 하나, 또는 특정 작업 하나에만 집중한다.
