@@ -7,40 +7,54 @@
 
 ## 0. 작업 흐름(Workflow)
 
-모든 변경은 아래 순서를 따른다. `main`에 들어가는 길은 PR뿐이고, PR은 반드시 이슈에서 시작한다.
+모든 변경은 아래 순서를 따른다. `main`에 들어가는 길은 PR뿐이고(아래 예외 제외), PR은 반드시 이슈에서 시작한다.
 
 이슈 → 브랜치 → 커밋 → PR(이슈 연결) → 리뷰·승인 → Squash and Merge
 
-(Every change follows this order. The only way into `main` is a PR, and every PR starts from an issue.)
+(Every change follows this order. The only way into `main` is a PR, except as listed below, and every PR starts from an issue.)
+
+- 모든 작업은 이슈에서 시작한다. 새 이슈를 만들거나 기존 이슈를 맡은(assign) 뒤 브랜치를 만든다.
+- 모든 개발은 `main`이 아닌 별도 브랜치에서 한다.
+- 예외: 아래 경우에만 `main`에 직접 커밋할 수 있다.
+    - `main`의 빌드·테스트·문서 배포가 깨져 즉시 고쳐야 할 때
+    - 동작에 영향 없는 오타·링크 수정(5줄 이하)
+- 예외에도: 먼저 카카오톡에 알리고, 커밋 본문에 `예외 사유:`를 적고, 당일 이슈를 만들어 커밋을 연결한다.
+
+- All work starts from an issue. Create a new issue or get assigned an existing one, then create a branch.
+- All development happens on a separate branch, not on `main`.
+- Exception: a direct commit to `main` is allowed only when:
+    - the build, tests, or docs deployment on `main` is broken and must be fixed immediately
+    - fixing a typo or link with no effect on behavior (5 lines or fewer)
+- Even for an exception: tell the team on KakaoTalk first, write `예외 사유:` in the commit body, and open an issue the same day and link the commit to it.
 
 ## 1. 풀 리퀘스트(PR) 규칙(Pull Request Rules)
 
 - PR 하나는 **이슈 하나**에 대응한다. 기능 하나, 버그 수정 하나, 또는 특정 작업 하나에만 집중한다.
-- 변경 줄 수는 **150줄 이하**를 권장한다. 더 크면 나눌 수 없는 이유를 PR에 적는다.
+- PR 변경 줄 수는 **150줄 이하**로 한다(추가+삭제, GitHub Files changed 기준).
+- 150줄 초과는 특수한 경우만 허용한다: 자동 생성 파일, 파일 이동·이름 변경, 에셋·데이터 파일, 나눌 수 없는 규칙·설정 변경. PR 본문 `크기 예외:`에 이유를 적고, 리뷰어가 나눌 수 있다고 보면 나눈다.
 - 리뷰가 개발보다 느리면 PR을 쌓아서(stacked PR) 올린다. 아래 PR부터 순서대로 머지한다.
 - PR 제목과 설명은 **한국어**로 쓰고, 제목은 커밋 규칙의 `type: 설명` 형식을 따른다.
 - 모든 PR은 **PR 템플릿**(`.github/PULL_REQUEST_TEMPLATE.md`)의 항목을 모두 채운다. 해당 없는 항목은 "없음"으로 적고 지우지 않는다.
-- 모든 PR은 **반드시 이슈를 연결**한다.
-    - 이슈를 끝내는 PR: `Closes #번호`
-    - 이슈의 일부만 하는 PR: `Refs #번호`, 남은 작업을 PR에 적는다
-    - 연결할 이슈가 없으면 먼저 이슈를 만든다.
+- 모든 PR은 **이슈를 하나 이상 연결**한다. 이슈를 끝내면 `Closes #N`, 일부만 하면 `Refs #N`. 연결 없는 PR은 머지하지 않는다.
+    - `Refs #N`일 때는 남은 작업을 PR에 적는다.
     - 자동 닫힘은 `main`에 머지될 때만 동작한다. 쌓인 PR은 아래 PR이 머지되어 대상이 `main`으로 바뀐 뒤 닫힌다.
 - PR 설명에는 다음을 적는다.
     - **무엇을** 바꿨는지, **왜** 바꿨는지(이슈의 요구사항)
     - **테스트 방법**: 실행한 명령, 입력, 기대한 결과, 실제 결과
     - 검토했다가 버린 다른 방법과 남은 질문(있으면)
 - 작성자는 PR을 올리기 전에 자기 diff를 한 줄씩 읽고, 모든 줄을 설명할 수 있어야 한다.
-- `main` 브랜치에 직접 push하지 않는다.
+- `main` 브랜치에 직접 push하지 않는다(섹션 0 예외 제외).
 
 - One PR maps to **one issue** and focuses on one feature, one fix, or one task.
-- Keep PRs to about **150 changed lines or fewer**. If larger, explain in the PR why it cannot be split.
+- A PR changes **150 lines or fewer** (additions + deletions, as counted in GitHub's Files changed).
+- More than 150 lines is allowed only in special cases: generated files, file moves or renames, asset or data files, and rule or config changes that cannot be split. Give the reason under `크기 예외:` in the PR description; if a reviewer thinks it can be split, split it.
 - If review is slower than development, stack PRs and merge them bottom-up.
 - Write PR titles and descriptions in **Korean**; the title uses the `type: description` commit format.
 - Every PR fills in every section of the **PR template**. Write "없음" for sections that do not apply; do not delete them.
-- Every PR **must link an issue**: `Closes #N` if it finishes the issue, `Refs #N` if it does part of it (list what remains). Create an issue first if none exists. Auto-close only happens on merge into `main`.
+- Every PR **links at least one issue**: `Closes #N` if it finishes the issue, `Refs #N` if it does part of it (list what remains). A PR with no linked issue is not merged. Auto-close only happens on merge into `main`.
 - The description states **what** changed, **why** (the issue requirement), **how it was tested** (command, input, expected result, actual result), and rejected alternatives or open questions if any.
 - The author reads every line of their own diff before opening the PR and can explain every line.
-- Do not push directly to `main`.
+- Do not push directly to `main` (except as allowed in section 0).
 
 ## 2. 코드 리뷰 규칙(Code Review Rules)
 
@@ -76,15 +90,23 @@
 
 - 승인을 받은 뒤 머지는 PR 작성자가 아닌 다른 팀원이 한다.
 - **Squash and Merge**를 사용한다. 머지 담당자는 커밋 제목과 본문을 5번 규칙에 맞게 정리한다.
-- 머지 후에는 기능 브랜치를 삭제하고, 모두 `git switch main && git pull`로 최신 상태를 받는다.
+- PR을 머지한 사람은 바로 원격 브랜치를 삭제한다(저장소 설정 "Automatically delete head branches" 사용).
+- 작성자는 로컬 브랜치도 정리한다: `git switch main` → `git pull` → `git fetch --prune` → `git branch -d <브랜치>`.
+- 머지하지 않고 닫은 PR의 브랜치도 더 쓰지 않으면 삭제한다.
+- 다른 팀원도 `git switch main && git pull`로 최신 상태를 받는다.
 - `main` 브랜치는 항상 안정적인 상태로 유지하고, 절대 force-push하지 않는다.
-- 두 레포 모두 `main` 브랜치 보호를 켠다: PR 필수, 승인 1명 필수, 우회 금지(관리자 포함), force-push 차단.
+- 두 레포 모두 `main` 브랜치 보호를 켠다: PR 필수, 승인 1명 필수, force-push 차단.
+- 브랜치 보호의 우회(bypass)는 관리자만 가능하며 섹션 0 예외에만 쓴다.
 
 - After approval, a team member other than the author merges.
 - Use **Squash and Merge**; the merger edits the commit title and body to follow rule 5.
-- Delete the branch after merging; everyone runs `git switch main && git pull`.
+- The person who merges deletes the remote branch right away (enable the repo setting "Automatically delete head branches").
+- The author also cleans up the local branch: `git switch main` → `git pull` → `git fetch --prune` → `git branch -d <branch>`.
+- Delete the branch of a PR closed without merging, too, once it is no longer needed.
+- Other members run `git switch main && git pull` to stay up to date.
 - Keep `main` stable and never force-push to it.
-- Both repos protect `main`: require a PR, require 1 approval, no bypass (admins included), block force pushes.
+- Both repos protect `main`: require a PR, require 1 approval, block force pushes.
+- Only admins can bypass branch protection, and only for the section 0 exceptions.
 
 ## 4. 브랜치 이름 규칙(Branch Naming Rules)
 
@@ -105,6 +127,10 @@
 - (Do not rebase commits you have already pushed.)
 
 ## 5. 커밋 메시지 규칙(Commit Message Rules)
+
+- 커밋 템플릿 `.gitmessage`를 쓴다. 각자 한 번 실행: `git config commit.template .gitmessage`
+
+- Use the commit template `.gitmessage`. Each member runs once: `git config commit.template .gitmessage`
 
 ### 첫 줄(Subject)
 
