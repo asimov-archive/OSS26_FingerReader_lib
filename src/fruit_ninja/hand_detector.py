@@ -53,6 +53,10 @@ class HandDetector:
         min_hand_presence_confidence: float = 0.5,
         min_tracking_confidence: float = 0.5,
     ) -> None:
+        """Check the settings, load the model and create the landmarker.
+
+        The arguments and errors are described in the class docstring.
+        """
         if mode not in _RUNNING_MODES:
             raise ValueError(f'mode must be "video" or "image", got {mode!r}')
         confidences = {
@@ -128,6 +132,20 @@ class HandDetector:
         return [(float(p.x), float(p.y)) for p in result.hand_landmarks[0]]
 
     def _next_timestamp(self, timestamp_ms: "int | None") -> int:
+        """Return the timestamp to pass to MediaPipe in ``"video"`` mode.
+
+        Args:
+            timestamp_ms (int | None): Frame time given by the caller, or
+                ``None`` to make one from ``time.monotonic()``.
+
+        Returns:
+            int: A timestamp in milliseconds that is larger than the last
+            one. It is saved as the new last timestamp.
+
+        Raises:
+            ValueError: If an explicit ``timestamp_ms`` is not larger than
+                the last one.
+        """
         last = self._last_timestamp_ms
         if timestamp_ms is None:
             timestamp_ms = int(time.monotonic() * 1000)
@@ -148,7 +166,12 @@ class HandDetector:
             self._landmarker = None
 
     def __enter__(self) -> "HandDetector":
+        """Return this detector for use in a ``with`` block."""
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:
+        """Close the detector when the ``with`` block ends.
+
+        Exceptions raised inside the block are not suppressed.
+        """
         self.close()
