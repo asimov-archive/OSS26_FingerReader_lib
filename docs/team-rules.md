@@ -153,6 +153,7 @@
 - 본문에는 다음을 적는다.
     - **변경 파일**: 생성·수정·삭제한 파일 경로와, 무엇을 어떻게 바꿨는지
     - **함수 요약** (함수를 추가하거나 동작을 바꾼 경우): 입력, 출력, 예외
+    - **관련 이슈**: 본문 마지막 줄에 `Refs #N` (이슈를 끝내는 커밋이면 `Closes #N`)
 - 본문은 한국어로 쓰고, 한 줄은 72자 이내를 권장한다.
 
 - `feat`, `fix`, and `refactor` commits **must include a body.** For small `docs`, `test`, and `chore` changes, the first line alone is enough.
@@ -160,6 +161,7 @@
 - The body must include:
     - **Changed files**: paths of files created, updated, or deleted, and what was changed and how
     - **Function summary** (when a function is added or its behavior changes): inputs, outputs, and exceptions
+    - **Related issue**: `Refs #N` on the last line of the body (`Closes #N` if the commit finishes the issue)
 - Write the body in Korean, keeping lines under about 72 characters.
 
 예시(Example):
@@ -174,6 +176,8 @@
     - 입력: 정규화 좌표 x, y (0~1), 화면 크기 width, height (픽셀)
     - 출력: (px, py) 픽셀 좌표 튜플, 화면 밖으로 나가지 않게 제한
     - 예외: 좌표가 0~1 밖이거나 크기가 0 이하이면 ValueError
+
+    Refs #12
 
 ### 스쿼시 머지 메시지(Squash merge message)
 
