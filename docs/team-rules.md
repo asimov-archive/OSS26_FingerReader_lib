@@ -7,25 +7,19 @@
 
 ## 0. 작업 흐름(Workflow)
 
-모든 변경은 아래 순서를 따른다. `main`에 들어가는 길은 PR뿐이고(아래 예외 제외), PR은 반드시 이슈에서 시작한다.
+모든 변경은 아래 순서를 따른다. `main`에 들어가는 길은 PR뿐이고, PR은 반드시 이슈에서 시작한다.
 
 이슈 → 브랜치 → 커밋 → PR(이슈 연결) → 리뷰·승인 → Squash and Merge
 
-(Every change follows this order. The only way into `main` is a PR, except as listed below, and every PR starts from an issue.)
+(Every change follows this order. The only way into `main` is a PR, and every PR starts from an issue.)
 
 - 모든 작업은 이슈에서 시작한다. 새 이슈를 만들거나 기존 이슈를 맡은(assign) 뒤 브랜치를 만든다.
 - 모든 개발은 `main`이 아닌 별도 브랜치에서 한다.
-- 예외: 아래 경우에만 `main`에 직접 커밋할 수 있다.
-    - `main`의 빌드·테스트·문서 배포가 깨져 즉시 고쳐야 할 때
-    - 동작에 영향 없는 오타·링크 수정(5줄 이하)
-- 예외에도: 먼저 카카오톡에 알리고, 커밋 본문에 `예외 사유:`를 적고, 당일 이슈를 만들어 커밋을 연결한다.
+- 예외는 없다. 긴급 수정과 오타 수정도 PR로 한다.
 
 - All work starts from an issue. Create a new issue or get assigned an existing one, then create a branch.
 - All development happens on a separate branch, not on `main`.
-- Exception: a direct commit to `main` is allowed only when:
-    - the build, tests, or docs deployment on `main` is broken and must be fixed immediately
-    - fixing a typo or link with no effect on behavior (5 lines or fewer)
-- Even for an exception: tell the team on KakaoTalk first, write `예외 사유:` in the commit body, and open an issue the same day and link the commit to it.
+- There are no exceptions. Urgent fixes and typo fixes also go through a PR.
 
 ## 1. 풀 리퀘스트(PR) 규칙(Pull Request Rules)
 
@@ -45,7 +39,7 @@
     - **테스트 방법**: 실행한 명령, 입력, 기대한 결과, 실제 결과
     - 검토했다가 버린 다른 방법과 남은 질문(있으면)
 - 작성자는 PR을 올리기 전에 자기 diff를 한 줄씩 읽고, 모든 줄을 설명할 수 있어야 한다.
-- `main` 브랜치에 직접 push하지 않는다(섹션 0 예외 제외).
+- `main` 브랜치에 직접 push하지 않는다.
 
 - One PR **mainly addresses one issue** and focuses on one feature, one fix, or one task.
 - A PR changes **150 lines or fewer** (additions + deletions, as counted in GitHub's Files changed).
@@ -58,7 +52,7 @@
 - Every PR **links at least one issue**: `Closes #N` if it finishes the issue, `Refs #N` if it does part of it (list what remains). A PR with no linked issue is not merged. Auto-close only happens on merge into `main`.
 - The description states **what** changed, **why** (the issue requirement), **how it was tested** (command, input, expected result, actual result), and rejected alternatives or open questions if any.
 - The author reads every line of their own diff before opening the PR and can explain every line.
-- Do not push directly to `main` (except as allowed in section 0).
+- Do not push directly to `main`.
 
 ## 2. 코드 리뷰 규칙(Code Review Rules)
 
@@ -101,7 +95,7 @@
 - 다른 팀원도 `git switch main && git pull`로 최신 상태를 받는다.
 - `main` 브랜치는 항상 안정적인 상태로 유지하고, 절대 force-push하지 않는다.
 - 두 레포 모두 `main`에 ruleset을 적용한다: PR 필수, 승인 1명, 새 push 시 승인 취소, 마지막 push 이후 승인, 리뷰 스레드 해결 필수, force-push 차단.
-- 브랜치 보호의 우회(bypass)는 관리자만 가능하며 섹션 0 예외에만 쓴다.
+- ruleset 우회(bypass)는 누구에게도 허용하지 않는다(관리자 포함).
 
 - After approval, a team member other than the author merges.
 - Use **Squash and Merge**; the merger edits the commit title and body to follow rule 5.
@@ -111,7 +105,7 @@
 - Other members run `git switch main && git pull` to stay up to date.
 - Keep `main` stable and never force-push to it.
 - Both repos apply a ruleset to `main`: PR required, 1 approval, dismiss approvals on new push, approval after the last push, all review threads resolved, force pushes blocked.
-- Only admins can bypass branch protection, and only for the section 0 exceptions.
+- Nobody can bypass the ruleset, admins included.
 
 ## 4. 브랜치 이름 규칙(Branch Naming Rules)
 
