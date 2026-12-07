@@ -75,9 +75,9 @@
     - `nit:` 사소한 다듬기 (선택)
 - 승인할 때는 **무엇을 확인했는지** 한두 줄로 적는다. 예: "pytest 통과 확인, 빈 리스트 입력도 직접 실행해 봄"
 - 작성자는 모든 코멘트에 답하고, 수정은 같은 브랜치에 push한 뒤 재리뷰를 요청한다.
-- 리뷰어는 수정된 diff를 다시 확인한 뒤 승인한다.
+- 새 push가 있으면 기존 승인은 자동으로 취소된다. 리뷰어는 **마지막 push 이후의 diff**를 확인하고 다시 승인한다.
 - 같은 문제로 **두 번 주고받아도 합의가 안 되면** 세 번째 팀원을 리뷰에 부른다.
-- 해결되지 않은 `blocking:` 코멘트, 실패한 테스트, 머지 충돌이 있으면 머지하지 않는다.
+- 모든 리뷰 스레드가 해결(resolve)되지 않았거나, 실패한 테스트·머지 충돌이 있으면 머지하지 않는다.
 - 리뷰어는 건설적이고 정중하게 피드백한다.
 
 - Every PR needs **at least one approval from a team member other than the author**. A person approves; AI review is advisory only.
@@ -85,9 +85,10 @@
 - Reviewers check: (1) does it do all of the issue and only that, (2) is there verifiable evidence (run it if needed), (3) can a teammate understand the code and docs.
 - Review comments use a prefix (`blocking:`, `question:`, `suggestion:`, `nit:`), point to a specific line or behavior, and say why it matters.
 - An approval states in one or two lines what was checked.
-- The author replies to every comment, pushes fixes to the same branch, and requests re-review. The reviewer checks the new diff before approving.
+- The author replies to every comment, pushes fixes to the same branch, and requests re-review.
+- A new push dismisses existing approvals. Reviewers check the diff **after the last push** and approve again.
 - After two unresolved rounds on the same point, invite a third teammate.
-- No merge with unresolved `blocking:` comments, failing tests, or merge conflicts.
+- No merge until every review thread is resolved, tests pass, and there are no merge conflicts.
 - Give constructive and respectful feedback.
 
 ## 3. 머지 규칙(Merge Rules)
@@ -99,7 +100,7 @@
 - 머지하지 않고 닫은 PR의 브랜치도 더 쓰지 않으면 삭제한다.
 - 다른 팀원도 `git switch main && git pull`로 최신 상태를 받는다.
 - `main` 브랜치는 항상 안정적인 상태로 유지하고, 절대 force-push하지 않는다.
-- 두 레포 모두 `main` 브랜치 보호를 켠다: PR 필수, 승인 1명 필수, force-push 차단.
+- 두 레포 모두 `main`에 ruleset을 적용한다: PR 필수, 승인 1명, 새 push 시 승인 취소, 마지막 push 이후 승인, 리뷰 스레드 해결 필수, force-push 차단.
 - 브랜치 보호의 우회(bypass)는 관리자만 가능하며 섹션 0 예외에만 쓴다.
 
 - After approval, a team member other than the author merges.
@@ -109,7 +110,7 @@
 - Delete the branch of a PR closed without merging, too, once it is no longer needed.
 - Other members run `git switch main && git pull` to stay up to date.
 - Keep `main` stable and never force-push to it.
-- Both repos protect `main`: require a PR, require 1 approval, block force pushes.
+- Both repos apply a ruleset to `main`: PR required, 1 approval, dismiss approvals on new push, approval after the last push, all review threads resolved, force pushes blocked.
 - Only admins can bypass branch protection, and only for the section 0 exceptions.
 
 ## 4. 브랜치 이름 규칙(Branch Naming Rules)
