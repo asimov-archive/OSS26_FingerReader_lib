@@ -218,7 +218,7 @@
 
 ## 8. AI 사용 규칙(AI Usage Rules)
 
-- **모든 PR**에 `AI 사용 공개` 항목을 쓴다. AI를 쓰지 않았으면 "없음"이라고 쓴다. 비워 두지 않는다.
+- **모든 PR**에 `## AI use` 항목을 쓴다(수업 형식). AI를 쓰지 않았으면 "없음"이라고 쓴다. 비워 두지 않는다.
   (수업 규칙: 빈 항목은 해당 PR 작성자 기여 0점, 팀 점수 감점)
 - 아래 네 가지를 두세 줄로 적는다. "ChatGPT 사용"처럼 쓰면 빈 항목으로 본다.
     - **도구**: 어떤 AI, 어떤 제품
@@ -231,7 +231,7 @@
 - PR 승인은 사람만 한다.
 - 민감한 정보, 인증 정보, 비공개 데이터를 AI 도구와 공유하지 않는다.
 
-- **Every PR** has an `AI 사용 공개` section. Write "없음" if no AI was used; never leave it blank.
+- **Every PR** has an `## AI use` section (the course format). Write "없음" if no AI was used; never leave it blank.
 - State four facts in two or three lines: **tool**, **where** (files, functions, lines), **how** (generated, completed, refactored, explained, reviewed), and **what you changed or verified yourself**. "Used ChatGPT" counts as blank.
 - Explanation-only use is also disclosed.
 - The submitter reviews, understands, and tests all AI output. Never submit code you cannot explain.
