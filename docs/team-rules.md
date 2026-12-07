@@ -292,12 +292,12 @@
 
 ## 13. 동의 및 개정(Agreement and Updates)
 
-- 이 규칙은 팀원 전원이 동의한 뒤에 적용한다.
+- 이 규칙은 이 문서를 바꾼 PR이 `main`에 머지된 날부터 적용한다. 그 전에 연 PR은 기존 규칙을 따른다.
 - 규칙을 바꿀 때는 PR을 통해 논의하고, **팀원 전원**이 PR에 승인하거나 동의 코멘트를 남긴 뒤 머지한다.
 - 규칙은 라이브러리 레포의 이 파일이 원본이다. 바뀌면 앱 레포의 사본도 같은 날 맞춘다.
 - 이 규칙은 모든 팀원에게 똑같이 적용된다.
 
-- All team members must agree on these rules before adoption.
+- These rules apply from the day the PR that changed this file is merged into `main`. PRs opened before then follow the previous rules.
 - Rule changes go through a PR and are merged only after **every member** approves or comments agreement.
 - This file in the library repo is the source; update the app repo's copy the same day.
 - These rules apply equally to every team member.
