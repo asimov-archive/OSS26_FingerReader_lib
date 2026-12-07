@@ -90,7 +90,8 @@
 - 승인을 받은 뒤 머지는 PR 작성자가 아닌 다른 팀원이 한다.
 - **Squash and Merge**를 사용한다. 머지 담당자는 커밋 제목과 본문을 5번 규칙에 맞게 정리한다.
 - PR을 머지한 사람은 바로 원격 브랜치를 삭제한다(저장소 설정 "Automatically delete head branches" 사용).
-- 작성자는 로컬 브랜치도 정리한다: `git switch main` → `git pull` → `git fetch --prune` → `git branch -d <브랜치>`.
+- 작성자는 PR이 머지된 것을 확인한 뒤 로컬 브랜치도 정리한다: `git switch main` → `git pull` → `git fetch --prune` → `git branch -D <브랜치>`.
+    - Squash and Merge는 커밋을 새로 만들기 때문에 `-d`는 "not fully merged"로 실패한다. 그래서 `-D`를 쓴다. `-D`는 확인 없이 지우므로 머지 여부를 먼저 확인한다.
 - 머지하지 않고 닫은 PR의 브랜치도 더 쓰지 않으면 삭제한다.
 - 다른 팀원도 `git switch main && git pull`로 최신 상태를 받는다.
 - `main` 브랜치는 항상 안정적인 상태로 유지하고, 절대 force-push하지 않는다.
@@ -100,7 +101,7 @@
 - After approval, a team member other than the author merges.
 - Use **Squash and Merge**; the merger edits the commit title and body to follow rule 5.
 - The person who merges deletes the remote branch right away (enable the repo setting "Automatically delete head branches").
-- The author also cleans up the local branch: `git switch main` → `git pull` → `git fetch --prune` → `git branch -d <branch>`.
+- After confirming the PR is merged, the author cleans up the local branch: `git switch main` → `git pull` → `git fetch --prune` → `git branch -D <branch>`. Squash and Merge creates a new commit, so `-d` fails with "not fully merged"; `-D` deletes without that check, so confirm the merge first.
 - Delete the branch of a PR closed without merging, too, once it is no longer needed.
 - Other members run `git switch main && git pull` to stay up to date.
 - Keep `main` stable and never force-push to it.
