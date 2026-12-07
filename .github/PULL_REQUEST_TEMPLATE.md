@@ -47,6 +47,8 @@ Closes #
 - [ ] 머지 후 원격·로컬 브랜치 삭제
 
 ## 머지 안내
-작성자가 아닌 팀원 1명 이상 승인 후, 작성자가 아닌 사람이 Squash and Merge 하고 원격 브랜치를 바로 삭제해 주세요.
-작성자는 로컬 브랜치도 정리합니다: `git switch main` → `git pull` → `git fetch --prune` → `git branch -D <브랜치>`
+작성자가 아닌 팀원 1명 이상 승인(마지막 push 이후) + 모든 리뷰 스레드 해결 후, 작성자가 아닌 사람이 Squash and Merge 하고 원격 브랜치를 바로 삭제해 주세요.
+승인할 때는 무엇을 확인했는지 한두 줄로 적어 주세요. (예: pytest 통과 확인, 빈 리스트 입력도 직접 실행해 봄)
+머지 담당자는 squash 커밋 제목을 `type: 한국어 설명` 형식으로, 본문을 커밋 규칙(5장)대로 정리하고 마지막 줄에 `Closes #N` 또는 `Refs #N`을 남겨 주세요.
+작성자는 PR 머지를 확인한 뒤 로컬 브랜치도 정리합니다: `git switch main` → `git pull` → `git fetch --prune` → `git branch -D <브랜치>`
 쌓인 PR이면 머지 후 다음 브랜치에서 `git merge origin/main` 후 push 합니다.
