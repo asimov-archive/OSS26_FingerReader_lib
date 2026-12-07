@@ -128,9 +128,11 @@
 
 ## 5. 커밋 메시지 규칙(Commit Message Rules)
 
-- 커밋 템플릿 `.gitmessage`를 쓴다. 각자 한 번 실행: `git config commit.template .gitmessage`
+- 커밋 템플릿 `.gitmessage`를 쓴다. 각자 한 번 실행: `cp .gitmessage .git/gitmessage` → `git config commit.template .git/gitmessage`
+    - 상대 경로 `.gitmessage`는 지금 체크아웃한 브랜치에서 찾기 때문에, 이 파일이 없는 브랜치에서는 `git commit`이 실패한다. 그래서 `.git/` 안에 복사해 둔다. `.gitmessage`가 바뀌면 `cp`를 다시 실행한다.
 
-- Use the commit template `.gitmessage`. Each member runs once: `git config commit.template .gitmessage`
+- Use the commit template `.gitmessage`. Each member runs once: `cp .gitmessage .git/gitmessage` → `git config commit.template .git/gitmessage`
+    - A relative `.gitmessage` path is looked up on the current branch, so `git commit` fails on branches without the file. Copying it into `.git/` avoids that. Re-run `cp` when `.gitmessage` changes.
 
 ### 첫 줄(Subject)
 
