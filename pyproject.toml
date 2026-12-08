@@ -7,7 +7,8 @@ name = "finger-slash-oss26"
 version = "0.1.0"
 description = "A webcam-controlled fruit slicing game using real-time hand tracking"
 readme = "README.md"
-license = "MIT"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "src/fruit_ninja/models/LICENSE"]
 authors = [
     { name = "양희" },
     { name = "김민찬" },
@@ -26,6 +27,9 @@ Documentation = "https://asimov-archive.github.io/OSS26_FruitNinja/"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+fruit_ninja = ["models/hand_landmarker.task", "models/LICENSE", "models/NOTICE.md"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
