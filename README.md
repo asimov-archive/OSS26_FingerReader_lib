@@ -90,6 +90,7 @@ pytest
 
 - [Documentation](https://asimov-archive.github.io/OSS26_FruitNinja/)
 - [API Documentation](docs/api.md)
+- [Detection Contract](docs/detection-contract.md)
 - [Project Proposal](docs/proposal.md)
 - [Team Rules](docs/team-rules.md)
 
