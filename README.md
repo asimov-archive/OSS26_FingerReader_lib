@@ -4,19 +4,21 @@ Finger Slash is a Python library for developers working with webcam-based hand t
 
 ## 1. What it does
 
-Finger Slash는 웹캠을 이용해 사용자의 손을 인식하고, 검지 손끝의 움직임으로 과일을 자르는 게임을 개발하기 위한 Python 프로젝트입니다.
-
-첫 번째 저장소에서는 다른 Python 프로젝트에서도 사용할 수 있는 라이브러리를 개발합니다.
+Finger Slash는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 좌표를 돌려주는 Python 라이브러리입니다.
+손가락으로 과일을 자르는 게임([OSS26_FingerSlash](https://github.com/Cat0412/OSS26_FingerSlash))이 이 라이브러리를 가져다 쓰지만, 게임과 상관없이 다른 프로젝트에서도 쓸 수 있습니다.
 
 주요 기능은 다음과 같습니다.
 
-- OpenCV를 이용한 웹캠 영상 처리
-- MediaPipe를 이용한 손 인식 및 손끝 좌표 추적
-- 정규화된 손끝 좌표를 픽셀 좌표로 변환
-- 손끝 이동 경로를 이용한 과일 슬라이스 판정
-- JSON 파일을 이용한 최고 점수 저장
+- `HandDetector`: MediaPipe Hand Landmarker로 RGB 이미지에서 손 1개의 랜드마크 21개를 검출
+  - 결과는 프레임 폭·높이로 나눈 정규화 `(x, y)` 좌표이고, 손이 없으면 `None`
+  - 웹캠처럼 이어지는 프레임(`"video"`)과 사진 한 장(`"image"`) 모드를 지원
+- 손 랜드마크 모델 파일을 패키지에 포함하므로 따로 내려받을 필요가 없음
 
-현재 핵심 함수들을 구현하고 있으며, 일부 기능은 개발 중입니다.
+웹캠 영상은 실시간 처리에만 쓰고 녹화·저장하지 않습니다.
+
+웹캠 프레임 입력(`WebcamStream`)은 개발 중입니다([#35](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/35)).
+기존 게임 함수(`track_fingertip`, `detect_slice`, `save_high_score`)는 게임 레포로 옮긴 뒤 이 레포에서 삭제합니다([#38](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/38)).
+입력·출력 형식은 [검출 API 계약](docs/detection-contract.md)에 정리되어 있습니다.
 
 ## 2. Installation
 
