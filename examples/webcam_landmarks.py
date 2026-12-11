@@ -2,7 +2,7 @@
 
 실행: python examples/webcam_landmarks.py
 종료: 영상 창에서 q 또는 ESC (창 닫기 버튼도 가능)
-      한글 입력 상태에서는 q가 먹지 않을 수 있으니 ESC를 누른다.
+      Caps Lock이나 한글 입력 상태에서는 q가 먹지 않으니 ESC를 누른다.
 
 영상은 화면에만 보여 주고 파일로 저장하지 않는다.
 """
@@ -15,7 +15,8 @@ from fruit_ninja import HandDetector, WebcamStream
 
 WINDOW = "webcam landmarks (q / ESC: quit)"
 INDEX_TIP = 8  # 검지 끝
-QUIT_KEYS = {ord("q"), ord("Q"), 27}  # Caps Lock이 켜져도 종료. 27은 ESC
+# Q는 넣지 않는다: Linux에서 ← 키(0xFF51)의 하위 8비트가 ord("Q")와 같다.
+QUIT_KEYS = {ord("q"), 27}  # 27은 ESC
 
 
 def draw_landmarks(bgr, landmarks):
