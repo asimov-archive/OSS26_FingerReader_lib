@@ -4,19 +4,21 @@ Finger Slash is a Python library for developers working with webcam-based hand t
 
 ## 1. What it does
 
-Finger Slash는 웹캠을 이용해 사용자의 손을 인식하고, 검지 손끝의 움직임으로 과일을 자르는 게임을 개발하기 위한 Python 프로젝트입니다.
-
-첫 번째 저장소에서는 다른 Python 프로젝트에서도 사용할 수 있는 라이브러리를 개발합니다.
+Finger Slash는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 좌표를 돌려주는 Python 라이브러리입니다.
+손가락으로 과일을 자르는 게임([OSS26_FingerSlash](https://github.com/Cat0412/OSS26_FingerSlash))이 이 라이브러리를 가져다 쓰지만, 게임과 상관없이 다른 프로젝트에서도 쓸 수 있습니다.
 
 주요 기능은 다음과 같습니다.
 
-- OpenCV를 이용한 웹캠 영상 처리
-- MediaPipe를 이용한 손 인식 및 손끝 좌표 추적
-- 정규화된 손끝 좌표를 픽셀 좌표로 변환
-- 손끝 이동 경로를 이용한 과일 슬라이스 판정
-- JSON 파일을 이용한 최고 점수 저장
+- `HandDetector`: MediaPipe Hand Landmarker로 RGB 이미지에서 손 1개의 랜드마크 21개를 검출
+  - 결과는 프레임 폭·높이로 나눈 정규화 `(x, y)` 좌표이고, 손이 없으면 `None`
+  - 웹캠처럼 이어지는 프레임(`"video"`)과 사진 한 장(`"image"`) 모드를 지원
+- 손 랜드마크 모델 파일을 패키지에 포함하므로 따로 내려받을 필요가 없음
 
-현재 핵심 함수들을 구현하고 있으며, 일부 기능은 개발 중입니다.
+웹캠 영상은 실시간 처리에만 쓰고 녹화·저장하지 않습니다.
+
+웹캠 프레임 입력(`WebcamStream`)은 개발 중입니다([#35](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/35)).
+기존 게임 함수(`track_fingertip`, `detect_slice`, `save_high_score`)는 게임 레포로 옮긴 뒤 이 레포에서 삭제합니다([#38](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/38)).
+입력·출력 형식은 [검출 API 계약](docs/detection-contract.md)에 정리되어 있습니다.
 
 ## 2. Installation
 
@@ -42,6 +44,41 @@ TODO: 실제 TestPyPI 업로드가 완료되면 패키지 이름과 버전을 �
 
 Finger Slash의 핵심 함수는 Python 코드에서 불러와 사용할 수 있습니다.
 
+다음은 사진 한 장에서 손 랜드마크를 찾는 예제입니다. `hand.jpg`를 손이 찍힌 사진 경로로 바꿔서 실행합니다.
+
+```python
+import cv2
+
+from fruit_ninja import HandDetector
+
+img = cv2.imread("hand.jpg")  # OpenCV는 BGR 순서로 읽는다
+rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+with HandDetector(mode="image") as det:
+    landmarks = det.detect(rgb)
+
+if landmarks is None:
+    print("손이 없음")
+else:
+    print(len(landmarks), landmarks[8])  # 21 (검지 끝 x, y)
+```
+
+`landmarks`는 점 21개의 정규화 `(x, y)` 좌표입니다. 0번은 손목, 8번은 검지 끝입니다.
+픽셀 좌표가 필요하면 `x`에 이미지 폭, `y`에 이미지 높이를 곱합니다.
+실행하면 MediaPipe가 `INFO`, `WARNING` 로그를 출력하는데, 오류가 아닙니다.
+
+### 손이 잡히지 않을 때
+
+- `None`이 나오면: 손목부터 손가락 끝까지 손 전체가 화면 안에 있는지, 조명이 충분한지 확인합니다.
+  그래도 안 되면 기준값을 낮춰 봅니다: `HandDetector(mode="image", min_hand_detection_confidence=0.3)`
+- 색 순서: `detect`는 RGB 이미지를 받습니다. BGR을 그대로 넣어도 오류가 나지 않으니 `cv2.cvtColor`로 바꿨는지 확인합니다.
+- `TypeError: frame must be a numpy array, got NoneType`: `cv2.imread`가 파일을 못 읽었습니다. 사진 경로를 확인합니다.
+- `ValueError: frame must have shape (H, W, 3)`: 흑백(`(H, W)`)이나 RGBA(`(H, W, 4)`) 이미지입니다. 3채널 RGB로 바꿉니다.
+- `ValueError: frame dtype must be uint8`: `0~1`로 나눈 `float` 이미지입니다. `uint8`(0~255)로 넣습니다.
+- 사진 여러 장을 각각 검사할 때는 `mode="image"`를, 웹캠처럼 이어지는 프레임에는 `mode="video"`를 씁니다.
+
+### 게임 함수 (게임 레포로 이전 예정)
+
 다음은 손끝의 이동 경로를 이용하여 과일과 충돌했는지 확인하는 예제입니다.
 
 ```python
@@ -57,18 +94,18 @@ TODO: 패키지 배포 후 실제 설치 환경에서 예제를 검증합니다.
 
 ## 4. Dependencies
 
-프로젝트에서 사용하거나 사용할 예정인 주요 라이브러리는 다음과 같습니다.
+이 패키지가 의존성으로 선언한 주요 라이브러리와 패키지에 포함된 모델 파일은 다음과 같습니다.
 
 | Library | Purpose | License |
 |---|---|---|
-| NumPy | 좌표 계산 및 슬라이스 충돌 판정 | BSD-3-Clause |
-| OpenCV | 웹캠 영상 입력 및 처리 (예정) | TODO |
-| MediaPipe | 손 인식 및 랜드마크 추적 (예정) | TODO |
-| Pygame | 게임 화면 구현 (예정) | TODO |
+| NumPy | 프레임 배열과 좌표 계산 | BSD-3-Clause |
+| MediaPipe | 손 랜드마크 검출 | Apache-2.0 |
+| OpenCV (`opencv-contrib-python`) | 웹캠 프레임 입력 | Apache-2.0 |
+| Hand Landmarker 모델 (`models/hand_landmarker.task`) | 손 랜드마크 검출 모델 (패키지에 포함) | Apache-2.0 |
 
-현재 구현된 핵심 함수에서는 NumPy를 사용합니다.
-
-TODO: `pyproject.toml`과 실제 코드에 맞춰 의존성 및 라이선스를 최종 확인합니다.
+OpenCV는 MediaPipe도 쓰는 `opencv-contrib-python`으로 의존성에 선언되어 있습니다.
+`opencv-python`을 따로 설치하면 같은 `cv2` 모듈이 겹쳐 충돌할 수 있으니 설치하지 않습니다.
+OpenCV 휠에는 LGPL-2.1인 FFmpeg가 함께 들어 있습니다.
 
 ## 5. Tests
 

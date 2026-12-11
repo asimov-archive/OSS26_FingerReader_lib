@@ -34,6 +34,10 @@ class HandDetector:
         min_tracking_confidence (float): Minimum score (0 to 1) to keep
             tracking the hand in ``"video"`` mode instead of detecting again.
 
+    Attributes:
+        mode (str): The running mode given to the constructor, ``"video"``
+            or ``"image"``.
+
     Raises:
         ValueError: If ``mode`` is not ``"video"`` or ``"image"``, or a
             confidence value is outside 0 to 1.
@@ -113,6 +117,11 @@ class HandDetector:
                 height or width, or an explicit ``timestamp_ms`` is not
                 larger than the last one in ``"video"`` mode.
             RuntimeError: If the detector has been closed.
+
+        Examples:
+            >>> landmarks = det.detect(rgb_frame)  # doctest: +SKIP
+            >>> if landmarks is not None:  # doctest: +SKIP
+            ...     x, y = landmarks[8]  # index fingertip, normalized
         """
         if self._landmarker is None:
             raise RuntimeError("HandDetector is closed")
