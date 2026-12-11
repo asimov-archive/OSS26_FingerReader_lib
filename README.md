@@ -17,7 +17,7 @@ Finger Slash는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 
 웹캠 영상은 실시간 처리에만 쓰고 녹화·저장하지 않습니다.
 
 웹캠 프레임 입력(`WebcamStream`)은 개발 중입니다([#35](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/35)).
-기존 게임 함수(`track_fingertip`, `detect_slice`, `save_high_score`)는 게임 레포로 옮긴 뒤 이 레포에서 삭제합니다([#38](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/38)).
+게임 함수는 게임 레포로 옮겼습니다([#38](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/38)).
 입력·출력 형식은 [검출 API 계약](docs/detection-contract.md)에 정리되어 있습니다.
 
 ## 2. Installation
@@ -76,19 +76,6 @@ else:
 - `ValueError: frame must have shape (H, W, 3)`: 흑백(`(H, W)`)이나 RGBA(`(H, W, 4)`) 이미지입니다. 3채널 RGB로 바꿉니다.
 - `ValueError: frame dtype must be uint8`: `0~1`로 나눈 `float` 이미지입니다. `uint8`(0~255)로 넣습니다.
 - 사진 여러 장을 각각 검사할 때는 `mode="image"`를, 웹캠처럼 이어지는 프레임에는 `mode="video"`를 씁니다.
-
-### 게임 함수 (게임 레포로 이전 예정)
-
-다음은 손끝의 이동 경로를 이용하여 과일과 충돌했는지 확인하는 예제입니다.
-
-```python
-from fruit_ninja import detect_slice
-
-result = detect_slice((0, 50), (100, 50), (50, 50), 20, 10)
-print(result)  # True
-```
-
-위 코드는 손끝의 이동 경로가 과일과 교차하고 최소 이동 거리를 충족하면 `True`를 반환합니다.
 
 TODO: 패키지 배포 후 실제 설치 환경에서 예제를 검증합니다.
 
