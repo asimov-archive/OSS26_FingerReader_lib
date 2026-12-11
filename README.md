@@ -94,18 +94,18 @@ TODO: 패키지 배포 후 실제 설치 환경에서 예제를 검증합니다.
 
 ## 4. Dependencies
 
-프로젝트에서 사용하거나 사용할 예정인 주요 라이브러리는 다음과 같습니다.
+이 패키지가 의존성으로 선언한 주요 라이브러리와 패키지에 포함된 모델 파일은 다음과 같습니다.
 
 | Library | Purpose | License |
 |---|---|---|
-| NumPy | 좌표 계산 및 슬라이스 충돌 판정 | BSD-3-Clause |
-| OpenCV | 웹캠 영상 입력 및 처리 (예정) | TODO |
-| MediaPipe | 손 인식 및 랜드마크 추적 (예정) | TODO |
-| Pygame | 게임 화면 구현 (예정) | TODO |
+| NumPy | 프레임 배열과 좌표 계산 | BSD-3-Clause |
+| MediaPipe | 손 랜드마크 검출 | Apache-2.0 |
+| OpenCV (`opencv-contrib-python`) | 웹캠 프레임 입력 | Apache-2.0 |
+| Hand Landmarker 모델 (`models/hand_landmarker.task`) | 손 랜드마크 검출 모델 (패키지에 포함) | Apache-2.0 |
 
-현재 구현된 핵심 함수에서는 NumPy를 사용합니다.
-
-TODO: `pyproject.toml`과 실제 코드에 맞춰 의존성 및 라이선스를 최종 확인합니다.
+OpenCV는 MediaPipe도 쓰는 `opencv-contrib-python`으로 의존성에 선언되어 있습니다.
+`opencv-python`을 따로 설치하면 같은 `cv2` 모듈이 겹쳐 충돌할 수 있으니 설치하지 않습니다.
+OpenCV 휠에는 LGPL-2.1인 FFmpeg가 함께 들어 있습니다.
 
 ## 5. Tests
 
