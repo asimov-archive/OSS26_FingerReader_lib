@@ -25,7 +25,7 @@ WebcamStream.read()  ─▶  HandDetector.detect()  ─▶  랜드마크 21개 (
 ```
 
 트래킹(검지 끝 선택, 픽셀 변환, 스무딩, 속도 계산)은 메인 레포 담당이다(#32, #36).
-이 레포의 기존 게임 함수(`track_fingertip`, `detect_slice`, `save_high_score`)는 #38에서 메인 레포로 옮긴다.
+이 레포의 기존 게임 함수(`track_fingertip`, `detect_slice`, `save_high_score`)는 #38에서 메인 레포로 옮겼다.
 
 ## 3. HandDetector API
 
