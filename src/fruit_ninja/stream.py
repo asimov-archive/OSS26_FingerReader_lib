@@ -1,10 +1,17 @@
 """Read webcam frames on a background thread and keep only the latest one."""
 
+import sys
 import threading
 from collections.abc import Callable
 
 import cv2
 import numpy as np
+
+
+def _backend(platform: str | None = None) -> int:
+    """Return the OpenCV capture backend: DirectShow on Windows, otherwise auto."""
+    platform = platform or sys.platform
+    return cv2.CAP_DSHOW if platform == "win32" else cv2.CAP_ANY
 
 
 class WebcamStream:
@@ -13,15 +20,26 @@ class WebcamStream:
     The game loop calls ``read()`` without waiting for the camera.
     A stream that has been stopped cannot be started again; create a new one.
 
+    Frames are RGB and mirrored by default, so detected coordinates are mirrored
+    too. If the camera stops sending frames, ``frame_id`` stops growing; use a time limit.
+
     Args:
         src: Camera index passed to ``cv2.VideoCapture``.
-        capture_factory: Callable returning a capture object with ``read()``
-            and ``release()``. Defaults to opening ``src`` with OpenCV.
-            Tests pass a fake capture here.
+        width: Requested frame width; the camera may deliver another size.
+        height: Requested frame height; the camera may deliver another size.
+        mirror: Flip frames left-right like a mirror.
+        capture_factory: Callable returning a capture with ``isOpened``,
+            ``set``, ``read`` and ``release``. Defaults to OpenCV with the
+            OS backend; tests pass a fake capture here.
     """
 
-    def __init__(self, src: int = 0, *, capture_factory: Callable[[], object] | None = None):
-        self._capture_factory = capture_factory or (lambda: cv2.VideoCapture(src))
+    def __init__(self, src: int = 0, *, width: int = 640, height: int = 480, mirror: bool = True,
+                 capture_factory: Callable[[], object] | None = None):
+        self._src = src
+        self._size = (width, height)
+        self._mirror = mirror
+        self._capture_factory = capture_factory or (lambda: cv2.VideoCapture(src, _backend()))
+        self._error = None
         self._frame = None
         self._frame_id = 0
         self._lock = threading.Lock()
@@ -37,13 +55,18 @@ class WebcamStream:
             This stream, so ``WebcamStream().start()`` can be chained.
 
         Raises:
-            RuntimeError: If the stream was already stopped.
+            RuntimeError: If already stopped or the camera cannot be opened.
         """
         if self._stopped.is_set():
             raise RuntimeError("stream already stopped; create a new one")
         if self._thread is not None:
             return self
         cap = self._capture_factory()
+        if not cap.isOpened():
+            cap.release()
+            raise RuntimeError(f"camera {self._src!r} could not be opened")
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, self._size[0])
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self._size[1])
         self._thread = threading.Thread(target=self._loop, args=(cap,), daemon=True)
         self._thread.start()
         return self
@@ -56,9 +79,14 @@ class WebcamStream:
                 if not ok:
                     self._stopped.wait(0.01)
                     continue
+                if self._mirror:
+                    frame = cv2.flip(frame, 1)
+                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
                 with self._lock:
                     self._frame = frame
                     self._frame_id += 1
+        except Exception as e:  # surface it on read() instead of dying silently
+            self._error = e
         finally:
             cap.release()
 
@@ -66,14 +94,25 @@ class WebcamStream:
         """Return a copy of the latest frame.
 
         Returns:
-            The latest frame as a numpy array, or ``None`` before the first frame.
+            The latest RGB frame (mirrored by default), or ``None`` before the first frame.
+
+        Raises:
+            RuntimeError: If the capture thread failed.
         """
+        if self._error is not None:
+            raise RuntimeError("capture thread failed") from self._error
         with self._lock:
             return None if self._frame is None else self._frame.copy()
 
     @property
     def frame_id(self) -> int:
-        """int: Number of new frames received so far (0 before the first frame)."""
+        """int: Number of new frames received so far (0 before the first frame).
+
+        Raises:
+            RuntimeError: If the capture thread failed.
+        """
+        if self._error is not None:
+            raise RuntimeError("capture thread failed") from self._error
         with self._lock:
             return self._frame_id
 
