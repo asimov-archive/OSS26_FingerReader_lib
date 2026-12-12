@@ -1,7 +1,6 @@
 # 레포 분리와 검출 API 계약
 
 이 문서는 레포 분리 결정(#32)과, 이 레포가 메인 레포에 내보내는 손 검출 결과의 형식을 정리한다.
-아직 정하지 않은 부분(#36)은 "확인 필요"로 표시한다.
 
 ## 1. 레포 분리 결정
 
@@ -41,7 +40,7 @@ with HandDetector(mode="video") as det:
 | `mode` | `"video"` (기본값) | 웹캠처럼 이어지는 프레임. 프레임마다 timestamp를 쓴다 |
 | | `"image"` | 사진 한 장. timestamp가 필요 없다 |
 
-모델 파일 경로와 신뢰도 기준값 인자는 아직 정하지 않았다(8절).
+키워드 인자 `model_path`(기본값 `None`: 패키지에 포함된 모델)와 신뢰도 기준값 3개(`min_hand_detection_confidence`, `min_hand_presence_confidence`, `min_tracking_confidence`, 기본값 0.5, 범위 0~1)도 받는다.
 
 ### `detect(frame, timestamp_ms=None)`
 
@@ -51,7 +50,10 @@ with HandDetector(mode="video") as det:
 | `timestamp_ms` | `int`, 밀리초. `"video"` 모드에서 생략하면 검출기가 만든다 (6절) |
 
 - 반환: 손이 있으면 21개 `(x, y)` 리스트, 없으면 `None` (5절)
-- 예외: 확인 필요 (#36에서 정함). 잘못된 `mode`, 잘못된 `frame` 모양·dtype, `close()` 후 호출을 어떻게 처리할지 정해야 한다.
+- 예외
+  - `TypeError`: `frame`이 numpy 배열이 아님, `"video"` 모드에서 `timestamp_ms`가 정수가 아님
+  - `ValueError`: `frame`의 모양·dtype이 다르거나 높이·폭이 0, `"video"` 모드에서 직접 넣은 `timestamp_ms`가 직전 값보다 크지 않음
+  - `RuntimeError`: `close()` 후 호출
 
 ### 자원 정리
 
@@ -93,7 +95,7 @@ with HandDetector(mode="video") as det:
 - `timestamp_ms`를 생략하면 검출기가 `int(time.monotonic() * 1000)`으로 만든다.
 - 만든 값이 직전 값보다 크지 않으면 직전 값 + 1을 쓴다. 따라서 항상 증가한다.
 - `"image"` 모드에서는 timestamp를 쓰지 않는다.
-- 직접 넣은 `timestamp_ms`가 직전 값보다 크지 않을 때의 동작: 확인 필요 (#36)
+- 직접 넣은 `timestamp_ms`가 직전 값보다 크지 않으면 `ValueError`를 낸다.
 
 ## 7. 사용 예제
 
@@ -155,14 +157,7 @@ else:
 
 ## 8. 미결정 사항
 
-결론은 해당 이슈에서 정한다.
-
-- 모델 파일(`hand_landmarker.task`) 제공 방식 (#36)
-  - 패키지에 포함: Google 모델의 라이선스 고지 파일 추가 필요
-  - 첫 실행 때 다운로드: CI에서 네트워크가 필요하므로 #33 워크플로에 반영 필요
-- 신뢰도 기준값(`min_hand_detection_confidence`, `min_hand_presence_confidence`,
-  `min_tracking_confidence`) 중 무엇을 생성자 인자로 받을지 (#36)
-- 손바닥 펴짐 판정을 넣을지, 넣는다면 어느 레포에 둘지 (#41)
+현재 없음. 모델은 패키지에 포함하고, 신뢰도 기준값 3개는 모두 생성자 인자로 받는다 (#36).
 
 ## 9. 제외한 기능
 
@@ -170,6 +165,7 @@ else:
 
 - 트래킹: 검지 끝 선택, 픽셀 변환, 스무딩, 속도 계산 (메인 레포)
 - 게임 기능: 자르기 판정, 최고 점수 저장 (메인 레포, #38)
+- 손바닥 펴짐 판정: 쓸 곳이 없음, 일시정지가 필요해지면 메인 레포 (#41)
 
 ## 10. 참고 레포와 라이선스
 
