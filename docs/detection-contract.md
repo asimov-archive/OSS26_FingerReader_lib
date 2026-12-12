@@ -42,6 +42,12 @@ with HandDetector(mode="video") as det:
 
 키워드 인자 `model_path`(기본값 `None`: 패키지에 포함된 모델)와 신뢰도 기준값 3개(`min_hand_detection_confidence`, `min_hand_presence_confidence`, `min_tracking_confidence`, 기본값 0.5, 범위 0~1)도 받는다.
 
+- 예외
+    - `ValueError`: `mode`가 `"video"`·`"image"`가 아님, 신뢰도 기준값이 0~1을 벗어남
+    - `TypeError`: 신뢰도 기준값이 숫자가 아님
+    - `FileNotFoundError`: 모델 파일이 없음
+    - `RuntimeError`: MediaPipe가 모델 파일을 열지 못함 (파일이 깨진 경우 등)
+
 ### `detect(frame, timestamp_ms=None)`
 
 | 인자 | 설명 |
@@ -51,9 +57,9 @@ with HandDetector(mode="video") as det:
 
 - 반환: 손이 있으면 21개 `(x, y)` 리스트, 없으면 `None` (5절)
 - 예외
-  - `TypeError`: `frame`이 numpy 배열이 아님, `"video"` 모드에서 `timestamp_ms`가 정수가 아님
-  - `ValueError`: `frame`의 모양·dtype이 다르거나 높이·폭이 0, `"video"` 모드에서 직접 넣은 `timestamp_ms`가 직전 값보다 크지 않음
-  - `RuntimeError`: `close()` 후 호출
+    - `TypeError`: `frame`이 numpy 배열이 아님, `"video"` 모드에서 `timestamp_ms`가 정수가 아님
+    - `ValueError`: `frame`의 모양·dtype이 다르거나 높이·폭이 0, `"video"` 모드에서 직접 넣은 `timestamp_ms`가 직전 값보다 크지 않음
+    - `RuntimeError`: `close()` 후 호출
 
 ### 자원 정리
 
@@ -70,8 +76,8 @@ with HandDetector(mode="video") as det:
 | 색 순서 | **RGB** |
 
 - `WebcamStream.read()`는 `uint8` `(H, W, 3)` RGB 프레임을 준다(#35). 그대로 넣으면 된다.
-  - 기본으로 좌우 반전(거울 모드)되어 있다. `WebcamStream(mirror=False)`로 끌 수 있다.
-  - 첫 프레임이 들어오기 전에는 `None`을 준다.
+    - 기본으로 좌우 반전(거울 모드)되어 있다. `WebcamStream(mirror=False)`로 끌 수 있다.
+    - 첫 프레임이 들어오기 전에는 `None`을 준다.
 - `cv2.imread`로 읽은 사진은 BGR이므로 바꿔서 넣는다: `cv2.cvtColor(img, cv2.COLOR_BGR2RGB)`
 - 검출기는 좌우 반전을 하지 않는다. 결과 좌표는 넣은 프레임 기준이다.
 
