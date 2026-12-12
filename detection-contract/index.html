@@ -1,0 +1,1061 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://asimov-archive.github.io/OSS26_FruitNinja/detection-contract/">
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Detection contract - OSS26_FruitNinja</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="OSS26_FruitNinja" class="md-header__button md-logo" aria-label="OSS26_FruitNinja" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OSS26_FruitNinja
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Detection contract
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OSS26_FruitNinja" class="md-nav__button md-logo" aria-label="OSS26_FruitNinja" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OSS26_FruitNinja
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proposal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../team-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection contract
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 레포 분리 결정
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 데이터 흐름
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-handdetector-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. HandDetector API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. HandDetector API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#handdetectormodevideo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        생성자 HandDetector(mode="video")
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detectframe-timestamp_msnone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect(frame, timestamp_ms=None)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자원 정리
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 입력 형식
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 출력 형식
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-timestamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. timestamp 규칙
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 사용 예제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 사용 예제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        웹캠 루프
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        사진 한 장
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 미결정 사항
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 제외한 기능
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 참고 레포와 라이선스
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 레포 분리 결정
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 데이터 흐름
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-handdetector-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. HandDetector API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. HandDetector API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#handdetectormodevideo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        생성자 HandDetector(mode="video")
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detectframe-timestamp_msnone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect(frame, timestamp_ms=None)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자원 정리
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 입력 형식
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 출력 형식
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-timestamp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. timestamp 규칙
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 사용 예제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 사용 예제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        웹캠 루프
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        사진 한 장
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 미결정 사항
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 제외한 기능
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 참고 레포와 라이선스
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="api">레포 분리와 검출 API 계약</h1>
+<p>이 문서는 레포 분리 결정(#32)과, 이 레포가 메인 레포에 내보내는 손 검출 결과의 형식을 정리한다.</p>
+<h2 id="1">1. 레포 분리 결정</h2>
+<p>2026-11-30 팀 논의(카카오톡)에서 레포를 2개로 나누기로 했다.</p>
+<table>
+<thead>
+<tr>
+<th>레포</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이 레포 (이름은 #39에서 변경 예정)</td>
+<td>웹캠 영상의 실시간 이미지 처리. 오픈소스 패키지로 배포</td>
+</tr>
+<tr>
+<td>메인 레포 (<a href="https://github.com/Cat0412/OSS26_FingerSlash">Cat0412/OSS26_FingerSlash</a>)</td>
+<td><code>main.py</code>, 게임 기능, 트래킹. 이 레포를 <code>pip install</code>로 가져다 씀</td>
+</tr>
+</tbody>
+</table>
+<p>이유: 손 검출은 게임과 상관없이 다른 프로젝트에서도 쓸 수 있으므로, 게임 규칙과 분리해 독립된 패키지로 배포한다.</p>
+<h2 id="2">2. 데이터 흐름</h2>
+<pre><code>[이 레포]
+WebcamStream.read()  ─▶  HandDetector.detect()  ─▶  랜드마크 21개 (정규화 좌표) 또는 None
+─────────────────────────────── 레포 경계 ───────────────────────────────
+[메인 레포]
+검지 끝(8번) 선택 ─▶ 픽셀 변환(화면 안으로 제한) ─▶ 스무딩·궤적 ─▶ 자르기 판정·게임
+</code></pre>
+<p>트래킹(검지 끝 선택, 픽셀 변환, 스무딩, 속도 계산)은 메인 레포 담당이다(#32, #36).
+이 레포의 기존 게임 함수(<code>track_fingertip</code>, <code>detect_slice</code>, <code>save_high_score</code>)는 #38에서 메인 레포로 옮겼다.</p>
+<h2 id="3-handdetector-api">3. HandDetector API</h2>
+<pre><code class="language-python">with HandDetector(mode=&quot;video&quot;) as det:
+    landmarks = det.detect(frame, timestamp_ms=None)
+</code></pre>
+<h3 id="handdetectormodevideo">생성자 <code>HandDetector(mode="video")</code></h3>
+<table>
+<thead>
+<tr>
+<th>인자</th>
+<th>값</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>"video"</code> (기본값)</td>
+<td>웹캠처럼 이어지는 프레임. 프레임마다 timestamp를 쓴다</td>
+</tr>
+<tr>
+<td></td>
+<td><code>"image"</code></td>
+<td>사진 한 장. timestamp가 필요 없다</td>
+</tr>
+</tbody>
+</table>
+<p>키워드 인자 <code>model_path</code>(기본값 <code>None</code>: 패키지에 포함된 모델)와 신뢰도 기준값 3개(<code>min_hand_detection_confidence</code>, <code>min_hand_presence_confidence</code>, <code>min_tracking_confidence</code>, 기본값 0.5, 범위 0~1)도 받는다.</p>
+<ul>
+<li>예외<ul>
+<li><code>ValueError</code>: <code>mode</code>가 <code>"video"</code>·<code>"image"</code>가 아님, 신뢰도 기준값이 0~1을 벗어남</li>
+<li><code>TypeError</code>: 신뢰도 기준값이 숫자가 아님</li>
+<li><code>FileNotFoundError</code>: 모델 파일이 없음</li>
+<li><code>RuntimeError</code>: MediaPipe가 모델 파일을 열지 못함 (파일이 깨진 경우 등)</li>
+</ul>
+</li>
+</ul>
+<h3 id="detectframe-timestamp_msnone"><code>detect(frame, timestamp_ms=None)</code></h3>
+<table>
+<thead>
+<tr>
+<th>인자</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frame</code></td>
+<td>RGB numpy 배열 (4절)</td>
+</tr>
+<tr>
+<td><code>timestamp_ms</code></td>
+<td><code>int</code>, 밀리초. <code>"video"</code> 모드에서 생략하면 검출기가 만든다 (6절)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>반환: 손이 있으면 21개 <code>(x, y)</code> 리스트, 없으면 <code>None</code> (5절)</li>
+<li>예외<ul>
+<li><code>TypeError</code>: <code>frame</code>이 numpy 배열이 아님, <code>"video"</code> 모드에서 <code>timestamp_ms</code>가 정수가 아님</li>
+<li><code>ValueError</code>: <code>frame</code>의 모양·dtype이 다르거나 높이·폭이 0, <code>"video"</code> 모드에서 직접 넣은 <code>timestamp_ms</code>가 직전 값보다 크지 않음</li>
+<li><code>RuntimeError</code>: <code>close()</code> 후 호출</li>
+</ul>
+</li>
+</ul>
+<h3 id="_1">자원 정리</h3>
+<p><code>with</code> 블록을 나오면 <code>close()</code>가 호출되어 검출기 자원을 정리한다.
+<code>with</code>를 쓰지 않으면 사용이 끝난 뒤 <code>close()</code>를 직접 호출한다.</p>
+<h2 id="4">4. 입력 형식</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>타입</td>
+<td><code>numpy.ndarray</code></td>
+</tr>
+<tr>
+<td>모양</td>
+<td><code>(H, W, 3)</code></td>
+</tr>
+<tr>
+<td>dtype</td>
+<td><code>uint8</code></td>
+</tr>
+<tr>
+<td>색 순서</td>
+<td><strong>RGB</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>WebcamStream.read()</code>는 <code>uint8</code> <code>(H, W, 3)</code> RGB 프레임을 준다(#35). 그대로 넣으면 된다.<ul>
+<li>기본으로 좌우 반전(거울 모드)되어 있다. <code>WebcamStream(mirror=False)</code>로 끌 수 있다.</li>
+<li>첫 프레임이 들어오기 전에는 <code>None</code>을 준다.</li>
+</ul>
+</li>
+<li><code>cv2.imread</code>로 읽은 사진은 BGR이므로 바꿔서 넣는다: <code>cv2.cvtColor(img, cv2.COLOR_BGR2RGB)</code></li>
+<li>검출기는 좌우 반전을 하지 않는다. 결과 좌표는 넣은 프레임 기준이다.</li>
+</ul>
+<h2 id="5">5. 출력 형식</h2>
+<table>
+<thead>
+<tr>
+<th>경우</th>
+<th>반환값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>손이 검출됨</td>
+<td><code>list[tuple[float, float]]</code>, 길이 21</td>
+</tr>
+<tr>
+<td>손이 검출되지 않음</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>손은 1개만 검출한다(#36).</li>
+<li>각 점은 <code>(x, y)</code> 정규화 좌표다. <code>x</code>는 프레임 폭, <code>y</code>는 프레임 높이로 나눈 값이고, 원점은 왼쪽 위다.</li>
+<li>좌표는 보통 0~1이지만, <strong>손이 화면 가장자리에 걸리면 0~1을 벗어날 수 있다. 이 레포는 값을 잘라 내지 않는다.</strong>
+  화면 안으로 제한하는 것은 메인 레포의 픽셀 변환이 맡는다.</li>
+<li>점 번호는 MediaPipe Hand Landmarker의 순서를 따른다. 0번은 손목, <strong>8번은 검지 끝</strong>이다.</li>
+</ul>
+<h2 id="6-timestamp">6. timestamp 규칙</h2>
+<p><code>"video"</code> 모드에서는 timestamp가 호출할 때마다 커져야 한다.</p>
+<ul>
+<li><code>timestamp_ms</code>를 생략하면 검출기가 <code>int(time.monotonic() * 1000)</code>으로 만든다.</li>
+<li>만든 값이 직전 값보다 크지 않으면 직전 값 + 1을 쓴다. 따라서 항상 증가한다.</li>
+<li><code>"image"</code> 모드에서는 timestamp를 쓰지 않는다.</li>
+<li>직접 넣은 <code>timestamp_ms</code>가 직전 값보다 크지 않으면 <code>ValueError</code>를 낸다.</li>
+</ul>
+<h2 id="7">7. 사용 예제</h2>
+<p>import 경로는 #39(레포·패키지 이름 변경) 이후 바뀔 수 있다.</p>
+<h3 id="_2">웹캠 루프</h3>
+<p><code>WebcamStream</code>은 두 가지를 따로 준다(#35).</p>
+<ul>
+<li><code>read()</code>: 최신 프레임의 복사본. 첫 프레임 전에는 <code>None</code></li>
+<li><code>frame_id</code> 속성: 지금까지 받은 새 프레임 수. 첫 프레임 전에는 0</li>
+</ul>
+<p>같은 프레임을 두 번 검출하지 않도록 <code>frame_id</code>가 바뀐 새 프레임에만 <code>detect</code>를 호출한다.
+<code>frame_id</code>를 <code>read()</code>보다 <strong>먼저</strong> 읽어야 그 사이에 들어온 프레임을 건너뛰지 않는다.
+새 프레임이 없을 때는 잠깐 쉬어 CPU를 계속 쓰지 않게 한다.</p>
+<pre><code class="language-python">import time
+
+from fruit_ninja import HandDetector, WebcamStream
+
+with WebcamStream() as stream, HandDetector(mode=&quot;video&quot;) as det:
+    last_id = 0
+    while True:
+        frame_id = stream.frame_id  # read()보다 먼저 읽는다
+        if frame_id == last_id:
+            time.sleep(0.005)
+            continue
+        last_id = frame_id
+
+        landmarks = det.detect(stream.read())
+        if landmarks is None:
+            continue
+        x, y = landmarks[8]  # 검지 끝 (정규화 좌표)
+        print(frame_id, x, y)
+</code></pre>
+<p>카메라가 도중에 끊기면 오류가 나지 않고 <code>frame_id</code>가 더 이상 늘지 않는다.
+<code>frame_id</code>가 일정 시간 동안 늘지 않으면 카메라가 멈춘 것으로 본다.</p>
+<h3 id="_3">사진 한 장</h3>
+<pre><code class="language-python">import cv2
+
+from fruit_ninja import HandDetector
+
+img = cv2.imread(&quot;hand.jpg&quot;)
+rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+with HandDetector(mode=&quot;image&quot;) as det:
+    landmarks = det.detect(rgb)
+
+if landmarks is None:
+    print(&quot;손이 없음&quot;)
+else:
+    print(len(landmarks), landmarks[8])
+</code></pre>
+<h2 id="8">8. 미결정 사항</h2>
+<p>현재 없음. 모델은 패키지에 포함하고, 신뢰도 기준값 3개는 모두 생성자 인자로 받는다 (#36).</p>
+<h2 id="9">9. 제외한 기능</h2>
+<p>이 레포에 넣지 않기로 한 기능이다.</p>
+<ul>
+<li>트래킹: 검지 끝 선택, 픽셀 변환, 스무딩, 속도 계산 (메인 레포)</li>
+<li>게임 기능: 자르기 판정, 최고 점수 저장 (메인 레포, #38)</li>
+<li>손바닥 펴짐 판정: 쓸 곳이 없음, 일시정지가 필요해지면 메인 레포 (#41)</li>
+</ul>
+<h2 id="10">10. 참고 레포와 라이선스</h2>
+<ul>
+<li>구조 참고: <a href="https://github.com/devnickverma/Fruite_Ninja_Using_OpenCV">devnickverma/Fruite_Ninja_Using_OpenCV</a></li>
+<li>이 레포에는 라이선스가 없다(#32 작성 시점 기준). 라이선스가 없으면 코드를 복사·수정할 권리가 없으므로,
+  파일을 나누는 방식만 참고하고 코드는 직접 작성한다.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
