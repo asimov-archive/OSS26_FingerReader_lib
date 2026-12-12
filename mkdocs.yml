@@ -1,6 +1,6 @@
-site_name: OSS26_FruitNinja
+site_name: Finger Reader
 
-site_url: https://asimov-archive.github.io/OSS26_FruitNinja/
+site_url: https://asimov-archive.github.io/OSS26_FingerReader_lib/
 
 theme:
   name: material

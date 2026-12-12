@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 import pytest
 
-from fruit_ninja import WebcamStream, stream
+from finger_reader_lib import WebcamStream, stream
 
 
 class FakeCapture:

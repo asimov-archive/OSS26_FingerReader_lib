@@ -1,6 +1,6 @@
-# OSS26 Fruit Ninja
+# Finger Reader
 
-Fruit Ninja 프로젝트의 공식 문서입니다.
+손 랜드마크 검출 라이브러리 Finger Reader의 공식 문서입니다.
 
 - [프로젝트 제안서](proposal.md): 프로젝트 목표 및 개발 계획
 - [API 문서](api.md): 함수 및 기능 설명

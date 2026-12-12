@@ -11,7 +11,7 @@ import time
 
 import cv2
 
-from fruit_ninja import HandDetector, WebcamStream
+from finger_reader_lib import HandDetector, WebcamStream
 
 WINDOW = "webcam landmarks (q / ESC: quit)"
 INDEX_TIP = 8  # 검지 끝

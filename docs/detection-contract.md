@@ -8,8 +8,8 @@
 
 | 레포 | 역할 |
 |---|---|
-| 이 레포 (이름은 #39에서 변경 예정) | 웹캠 영상의 실시간 이미지 처리. 오픈소스 패키지로 배포 |
-| 메인 레포 ([Cat0412/OSS26_FingerSlash](https://github.com/Cat0412/OSS26_FingerSlash)) | `main.py`, 게임 기능, 트래킹. 이 레포를 `pip install`로 가져다 씀 |
+| 이 레포 (OSS26_FingerReader_lib) | 웹캠 영상의 실시간 이미지 처리. 오픈소스 패키지로 배포 |
+| 메인 레포 ([asimov-archive/OSS26-FruitNinja_app](https://github.com/asimov-archive/OSS26-FruitNinja_app)) | `main.py`, 게임 기능, 트래킹. 이 레포를 `pip install`로 가져다 씀 |
 
 이유: 손 검출은 게임과 상관없이 다른 프로젝트에서도 쓸 수 있으므로, 게임 규칙과 분리해 독립된 패키지로 배포한다.
 
@@ -121,7 +121,7 @@ import 경로는 #39(레포·패키지 이름 변경) 이후 바뀔 수 있다.
 ```python
 import time
 
-from fruit_ninja import HandDetector, WebcamStream
+from finger_reader_lib import HandDetector, WebcamStream
 
 with WebcamStream() as stream, HandDetector(mode="video") as det:
     last_id = 0
@@ -147,7 +147,7 @@ with WebcamStream() as stream, HandDetector(mode="video") as det:
 ```python
 import cv2
 
-from fruit_ninja import HandDetector
+from finger_reader_lib import HandDetector
 
 img = cv2.imread("hand.jpg")
 rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
