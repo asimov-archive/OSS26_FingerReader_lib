@@ -12,11 +12,12 @@ Finger Slash는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 
 - `HandDetector`: MediaPipe Hand Landmarker로 RGB 이미지에서 손 1개의 랜드마크 21개를 검출
   - 결과는 프레임 폭·높이로 나눈 정규화 `(x, y)` 좌표이고, 손이 없으면 `None`
   - 웹캠처럼 이어지는 프레임(`"video"`)과 사진 한 장(`"image"`) 모드를 지원
+- `WebcamStream`: 별도 스레드가 웹캠에서 계속 읽어 가장 최근 프레임만 보관
+  - `read()`는 카메라를 기다리지 않고 바로 돌려주며, 프레임은 RGB이고 기본으로 좌우 반전(거울 모드)
 - 손 랜드마크 모델 파일을 패키지에 포함하므로 따로 내려받을 필요가 없음
 
 웹캠 영상은 실시간 처리에만 쓰고 녹화·저장하지 않습니다.
 
-웹캠 프레임 입력(`WebcamStream`)은 개발 중입니다([#35](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/35)).
 게임 함수는 게임 레포로 옮겼습니다([#38](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/38)).
 입력·출력 형식은 [검출 API 계약](docs/detection-contract.md)에 정리되어 있습니다.
 
@@ -66,6 +67,29 @@ else:
 `landmarks`는 점 21개의 정규화 `(x, y)` 좌표입니다. 0번은 손목, 8번은 검지 끝입니다.
 픽셀 좌표가 필요하면 `x`에 이미지 폭, `y`에 이미지 높이를 곱합니다.
 실행하면 MediaPipe가 `INFO`, `WARNING` 로그를 출력하는데, 오류가 아닙니다.
+
+### 웹캠에서 쓰기
+
+웹캠 프레임은 `WebcamStream`으로 받아 `"video"` 모드로 검출합니다. `frame_id`가 늘었을 때만 새 프레임이므로 그때만 검출합니다. Ctrl+C로 끝냅니다.
+
+```python
+import time
+
+from fruit_ninja import HandDetector, WebcamStream
+
+with WebcamStream() as stream, HandDetector(mode="video") as det:
+    last_id = 0
+    while True:
+        if stream.frame_id == last_id:
+            time.sleep(0.005)  # 새 프레임이 아직 없음
+            continue
+        last_id = stream.frame_id
+        landmarks = det.detect(stream.read())
+        if landmarks is not None:
+            print(landmarks[8])  # 검지 끝 (x, y)
+```
+
+화면에 점을 그려 보는 데모는 [examples/webcam_landmarks.py](examples/webcam_landmarks.py)에 있습니다.
 
 ### 손이 잡히지 않을 때
 
