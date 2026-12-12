@@ -1,4 +1,4 @@
-"""fruit_ninja.HandDetector 테스트 (tests/fixtures의 직접 촬영 사진 사용)."""
+"""finger_reader_lib.HandDetector 테스트 (tests/fixtures의 직접 촬영 사진 사용)."""
 
 from pathlib import Path
 
@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 import pytest
 
-from fruit_ninja import HandDetector
+from finger_reader_lib import HandDetector
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -75,7 +75,7 @@ def test_video_mode_with_generated_timestamps():
 
 def test_video_mode_generated_timestamp_increases_when_clock_stalls(monkeypatch):
     # 시계가 멈춰도 직전 값 + 1을 써서 MediaPipe 오류가 나지 않아야 한다.
-    monkeypatch.setattr("fruit_ninja.hand_detector.time.monotonic", lambda: 5.0)
+    monkeypatch.setattr("finger_reader_lib.hand_detector.time.monotonic", lambda: 5.0)
     frame = load_rgb("no_hand.jpg")
     with HandDetector(mode="video") as det:
         assert det.detect(frame) is None

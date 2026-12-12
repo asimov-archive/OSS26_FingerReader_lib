@@ -1,5 +1,5 @@
 # API
 
-::: fruit_ninja.hand_detector
+::: finger_reader_lib.hand_detector
 
-::: fruit_ninja.stream
+::: finger_reader_lib.stream

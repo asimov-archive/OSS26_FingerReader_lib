@@ -1,6 +1,6 @@
 # 팀 규칙(Team Rules)
 
-이 규칙은 라이브러리 레포(OSS26_FruitNinja)와 앱 레포(OSS26_FingerSlash)에 똑같이 적용한다.
+이 규칙은 라이브러리 레포(OSS26_FingerReader_lib)와 앱 레포(OSS26-FruitNinja_app)에 똑같이 적용한다.
 "반드시"로 적힌 항목을 어긴 PR은 머지하지 않는다.
 
 (These rules apply equally to the library repo and the app repo. A PR that breaks a "must" item is not merged.)
@@ -172,8 +172,8 @@
     feat: 손끝 좌표를 화면 픽셀 좌표로 변환하는 track_fingertip 구현
 
     변경 파일
-    - src/fruit_ninja/core.py (수정): track_fingertip 구현, 입력 검증 추가
-    - src/fruit_ninja/__init__.py (수정): track_fingertip 공개 API에 추가
+    - src/finger_reader_lib/core.py (수정): track_fingertip 구현, 입력 검증 추가
+    - src/finger_reader_lib/__init__.py (수정): track_fingertip 공개 API에 추가
 
     함수 요약: track_fingertip(x, y, width, height)
     - 입력: 정규화 좌표 x, y (0~1), 화면 크기 width, height (픽셀)

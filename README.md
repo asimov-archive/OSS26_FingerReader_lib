@@ -1,11 +1,11 @@
-# Finger Slash
+# Finger Reader
 
-Finger Slash is a Python library for developers working with webcam-based hand tracking and fingertip coordinates.
+Finger Reader is a Python library for developers working with webcam-based hand tracking and fingertip coordinates.
 
 ## 1. What it does
 
-Finger Slash는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 좌표를 돌려주는 Python 라이브러리입니다.
-손가락으로 과일을 자르는 게임([OSS26_FingerSlash](https://github.com/Cat0412/OSS26_FingerSlash))이 이 라이브러리를 가져다 쓰지만, 게임과 상관없이 다른 프로젝트에서도 쓸 수 있습니다.
+Finger Reader는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 좌표를 돌려주는 Python 라이브러리입니다.
+손가락으로 과일을 자르는 게임([OSS26-FruitNinja_app](https://github.com/asimov-archive/OSS26-FruitNinja_app))이 이 라이브러리를 가져다 쓰지만, 게임과 상관없이 다른 프로젝트에서도 쓸 수 있습니다.
 
 주요 기능은 다음과 같습니다.
 
@@ -37,14 +37,14 @@ TestPyPI 배포([#40](https://github.com/asimov-archive/OSS26_FingerReader_lib/i
 
 ## 3. Quick start
 
-Finger Slash의 핵심 함수는 Python 코드에서 불러와 사용할 수 있습니다.
+Finger Reader의 핵심 함수는 Python 코드에서 불러와 사용할 수 있습니다.
 
 다음은 사진 한 장에서 손 랜드마크를 찾는 예제입니다. `hand.jpg`를 손이 찍힌 사진 경로로 바꿔서 실행합니다.
 
 ```python
 import cv2
 
-from fruit_ninja import HandDetector
+from finger_reader_lib import HandDetector
 
 img = cv2.imread("hand.jpg")  # OpenCV는 BGR 순서로 읽는다
 rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
@@ -69,7 +69,7 @@ else:
 ```python
 import time
 
-from fruit_ninja import HandDetector, WebcamStream
+from finger_reader_lib import HandDetector, WebcamStream
 
 with WebcamStream() as stream, HandDetector(mode="video") as det:
     last_id = 0
@@ -133,7 +133,7 @@ pytest
 
 프로젝트에 대한 자세한 내용은 다음 문서에서 확인할 수 있습니다.
 
-- [Documentation](https://asimov-archive.github.io/OSS26_FruitNinja/)
+- [Documentation](https://asimov-archive.github.io/OSS26_FingerReader_lib/)
 - [API Documentation](docs/api.md)
 - [Detection Contract](docs/detection-contract.md)
 - [Project Proposal](docs/proposal.md)
