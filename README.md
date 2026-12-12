@@ -12,11 +12,13 @@ Finger Slash는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 
 - `HandDetector`: MediaPipe Hand Landmarker로 RGB 이미지에서 손 1개의 랜드마크 21개를 검출
   - 결과는 프레임 폭·높이로 나눈 정규화 `(x, y)` 좌표이고, 손이 없으면 `None`
   - 웹캠처럼 이어지는 프레임(`"video"`)과 사진 한 장(`"image"`) 모드를 지원
+- `WebcamStream`: 별도 스레드로 웹캠 프레임을 계속 읽고 가장 최근 프레임만 보관
+  - 프레임은 RGB이고 기본으로 좌우 반전(거울 모드)되며, `mirror=False`로 끌 수 있음
+  - `read()`는 최근 프레임의 복사본(첫 프레임 전에는 `None`), `frame_id`는 지금까지 받은 프레임 수
 - 손 랜드마크 모델 파일을 패키지에 포함하므로 따로 내려받을 필요가 없음
 
 웹캠 영상은 실시간 처리에만 쓰고 녹화·저장하지 않습니다.
 
-웹캠 프레임 입력(`WebcamStream`)은 개발 중입니다([#35](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/35)).
 게임 함수는 게임 레포로 옮겼습니다([#38](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/38)).
 입력·출력 형식은 [검출 API 계약](docs/detection-contract.md)에 정리되어 있습니다.
 
@@ -24,21 +26,14 @@ Finger Slash는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크 
 
 Python 3.10 이상을 사용하는 환경을 대상으로 합니다.
 
-패키지는 pip를 이용하여 설치할 수 있도록 개발하고 있습니다.
-
-TestPyPI 설치 방법:
+GitHub 저장소에서 바로 설치합니다. [Git](https://git-scm.com/)이 설치되어 있어야 합니다.
 
 ```bash
-pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ <package-name>==<version>
+pip install "git+https://github.com/asimov-archive/OSS26_FingerReader_lib"
 ```
 
-정식 PyPI 배포 이후:
-
-```bash
-pip install <package-name>
-```
-
-TODO: 실제 TestPyPI 업로드가 완료되면 패키지 이름과 버전을 반영합니다.
+손 랜드마크 모델 파일도 함께 설치됩니다.
+TestPyPI 배포([#40](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/40))가 끝나면 TestPyPI 설치 명령으로 바꿉니다.
 
 ## 3. Quick start
 
@@ -67,6 +62,34 @@ else:
 픽셀 좌표가 필요하면 `x`에 이미지 폭, `y`에 이미지 높이를 곱합니다.
 실행하면 MediaPipe가 `INFO`, `WARNING` 로그를 출력하는데, 오류가 아닙니다.
 
+### 웹캠에서 찾기
+
+다음은 10초 동안 웹캠 프레임에서 검지 끝 좌표를 출력하는 예제입니다.
+
+```python
+import time
+
+from fruit_ninja import HandDetector, WebcamStream
+
+with WebcamStream() as stream, HandDetector(mode="video") as det:
+    last_id = 0
+    end = time.monotonic() + 10
+    while time.monotonic() < end:
+        frame_id = stream.frame_id  # read()보다 먼저 읽는다
+        if frame_id == last_id:  # 새 프레임이 없으면 잠깐 쉰다
+            time.sleep(0.005)
+            continue
+        last_id = frame_id
+
+        landmarks = det.detect(stream.read())
+        if landmarks is not None:
+            print(landmarks[8])  # 검지 끝 (x, y)
+```
+
+`WebcamStream`의 프레임은 이미 RGB라서 `cv2.cvtColor` 없이 그대로 넣습니다.
+카메라를 열 수 없으면 `RuntimeError`가 납니다.
+화면에 점 21개를 그리는 전체 데모는 [examples/webcam_landmarks.py](examples/webcam_landmarks.py)를 참고하세요.
+
 ### 손이 잡히지 않을 때
 
 - `None`이 나오면: 손목부터 손가락 끝까지 손 전체가 화면 안에 있는지, 조명이 충분한지 확인합니다.
@@ -76,8 +99,6 @@ else:
 - `ValueError: frame must have shape (H, W, 3)`: 흑백(`(H, W)`)이나 RGBA(`(H, W, 4)`) 이미지입니다. 3채널 RGB로 바꿉니다.
 - `ValueError: frame dtype must be uint8`: `0~1`로 나눈 `float` 이미지입니다. `uint8`(0~255)로 넣습니다.
 - 사진 여러 장을 각각 검사할 때는 `mode="image"`를, 웹캠처럼 이어지는 프레임에는 `mode="video"`를 씁니다.
-
-TODO: 패키지 배포 후 실제 설치 환경에서 예제를 검증합니다.
 
 ## 4. Dependencies
 
