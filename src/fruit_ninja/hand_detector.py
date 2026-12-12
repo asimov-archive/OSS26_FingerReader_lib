@@ -41,8 +41,11 @@ class HandDetector:
     Raises:
         ValueError: If ``mode`` is not ``"video"`` or ``"image"``, or a
             confidence value is outside 0 to 1.
+        TypeError: If a confidence value is not a number.
         FileNotFoundError: If the model file does not exist. The message
             contains the path that was tried.
+        RuntimeError: If MediaPipe cannot open the model file, for example
+            because it is corrupted.
 
     Examples:
         >>> with HandDetector(mode="image") as det:  # doctest: +SKIP

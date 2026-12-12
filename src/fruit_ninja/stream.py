@@ -18,6 +18,8 @@ class WebcamStream:
     """Webcam reader that keeps the most recent frame from a daemon thread.
 
     The game loop calls ``read()`` without waiting for the camera.
+    The constructor does not open the camera. ``start()`` or entering a ``with``
+    block opens it, and raises ``RuntimeError`` there if it cannot be opened.
     A stream that has been stopped cannot be started again; create a new one.
 
     Frames are RGB and mirrored by default, so detected coordinates are mirrored
