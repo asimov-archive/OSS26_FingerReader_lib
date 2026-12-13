@@ -20,7 +20,7 @@ Finger Reader는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크
 웹캠 영상은 실시간 처리에만 쓰고 녹화·저장하지 않습니다.
 
 게임 함수는 게임 레포로 옮겼습니다([#38](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/38)).
-입력·출력 형식은 [검출 API 계약](docs/detection-contract.md)에 정리되어 있습니다.
+입력·출력 형식은 [검출 API 계약](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/docs/detection-contract.md)에 정리되어 있습니다.
 
 ## 2. Installation
 
@@ -87,7 +87,7 @@ with WebcamStream() as stream, HandDetector(mode="video") as det:
 
 `WebcamStream`의 프레임은 이미 RGB라서 `cv2.cvtColor` 없이 그대로 넣습니다.
 카메라를 열 수 없으면 `RuntimeError`가 납니다.
-화면에 점 21개를 그리는 전체 데모는 [examples/webcam_landmarks.py](examples/webcam_landmarks.py)를 참고하세요.
+화면에 점 21개를 그리는 전체 데모는 [examples/webcam_landmarks.py](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/examples/webcam_landmarks.py)를 참고하세요.
 
 ### 손이 잡히지 않을 때
 
@@ -133,16 +133,16 @@ pytest
 프로젝트에 대한 자세한 내용은 다음 문서에서 확인할 수 있습니다.
 
 - [Documentation](https://asimov-archive.github.io/OSS26_FingerReader_lib/)
-- [API Documentation](docs/api.md)
-- [Detection Contract](docs/detection-contract.md)
-- [Project Proposal](docs/proposal.md)
-- [Team Rules](docs/team-rules.md)
+- [API Documentation](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/docs/api.md)
+- [Detection Contract](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/docs/detection-contract.md)
+- [Project Proposal](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/docs/proposal.md)
+- [Team Rules](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/docs/team-rules.md)
 
 프로젝트 문서는 개발 과정에 따라 계속 업데이트할 예정입니다.
 
 ## 7. Release
 
-현재 버전은 0.2.0입니다(`pyproject.toml`, 태그 `v0.2.0`). 바뀐 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+현재 버전은 0.2.0입니다(`pyproject.toml`, 태그 `v0.2.0`). 바뀐 내용은 [CHANGELOG.md](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/CHANGELOG.md)에 있습니다.
 
 - PyPI: https://pypi.org/project/finger-reader-lib/
 - TestPyPI: https://test.pypi.org/project/finger-reader-lib/
@@ -161,10 +161,10 @@ pytest
 
 ### Team Rules
 
-팀의 협업 규칙은 [team-rules.md](docs/team-rules.md)를 참고하세요.
+팀의 협업 규칙은 [team-rules.md](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/docs/team-rules.md)를 참고하세요.
 
 ## 9. License
 
-This project is licensed under the MIT License.
+코드는 MIT License, 포함된 손 랜드마크 모델(`src/finger_reader_lib/models/hand_landmarker.task`)은 Apache-2.0입니다.
 
-자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
+자세한 내용은 [LICENSE](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/LICENSE)를 참고하세요.
