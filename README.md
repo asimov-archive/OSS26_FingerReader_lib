@@ -26,14 +26,13 @@ Finger Reader는 웹캠 영상이나 사진에서 손을 찾아 손 랜드마크
 
 Python 3.10 이상을 사용하는 환경을 대상으로 합니다.
 
-GitHub 저장소에서 바로 설치합니다. [Git](https://git-scm.com/)이 설치되어 있어야 합니다.
+PyPI에서 설치합니다.
 
 ```bash
-pip install "git+https://github.com/asimov-archive/OSS26_FingerReader_lib"
+pip install finger-reader-lib
 ```
 
 손 랜드마크 모델 파일도 함께 설치됩니다.
-TestPyPI 배포([#40](https://github.com/asimov-archive/OSS26_FingerReader_lib/issues/40))가 끝나면 TestPyPI 설치 명령으로 바꿉니다.
 
 ## 3. Quick start
 
@@ -143,7 +142,10 @@ pytest
 
 ## 7. Release
 
-TODO
+현재 버전은 0.2.0입니다(`pyproject.toml`, 태그 `v0.2.0`). 바뀐 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+
+- PyPI: https://pypi.org/project/finger-reader-lib/
+- TestPyPI: https://test.pypi.org/project/finger-reader-lib/
 
 ## 8. Team
 
