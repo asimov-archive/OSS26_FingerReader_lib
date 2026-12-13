@@ -14,7 +14,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from fruit_ninja import HandDetector
+from finger_reader_lib import HandDetector
 
 DEFAULT_IMAGE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "hand.jpg"
 WARMUP = 5

@@ -3,12 +3,12 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "finger-slash-oss26"
+name = "finger-reader-lib"
 version = "0.1.0"
-description = "A webcam-controlled fruit slicing game using real-time hand tracking"
+description = "Real-time hand landmark detection for webcam frames and images"
 readme = "README.md"
 license = "MIT AND Apache-2.0"
-license-files = ["LICENSE", "src/fruit_ninja/models/LICENSE"]
+license-files = ["LICENSE", "src/finger_reader_lib/models/LICENSE"]
 authors = [
     { name = "양희" },
     { name = "김민찬" },
@@ -24,14 +24,14 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/asimov-archive/OSS26_FruitNinja"
-Documentation = "https://asimov-archive.github.io/OSS26_FruitNinja/"
+Repository = "https://github.com/asimov-archive/OSS26_FingerReader_lib"
+Documentation = "https://asimov-archive.github.io/OSS26_FingerReader_lib/"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-fruit_ninja = ["models/hand_landmarker.task", "models/LICENSE", "models/NOTICE.md"]
+finger_reader_lib = ["models/hand_landmarker.task", "models/LICENSE", "models/NOTICE.md"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

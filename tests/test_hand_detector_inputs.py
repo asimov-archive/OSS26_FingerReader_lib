@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from fruit_ninja import HandDetector
+from finger_reader_lib import HandDetector
 
 BLANK = np.zeros((48, 64, 3), dtype=np.uint8)
 

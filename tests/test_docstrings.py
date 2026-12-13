@@ -6,7 +6,7 @@ __all__ 밖의 이름, cached_property·lru_cache 메서드, 상속받은 메서
 import dataclasses
 import inspect
 
-import fruit_ninja as m
+import finger_reader_lib as m
 
 
 def own_doc(obj, name):
