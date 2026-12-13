@@ -167,4 +167,4 @@ pytest
 
 코드는 MIT License, 포함된 손 랜드마크 모델(`src/finger_reader_lib/models/hand_landmarker.task`)은 Apache-2.0입니다.
 
-자세한 내용은 [LICENSE](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/LICENSE)를 참고하세요.
+자세한 내용은 [LICENSE](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/LICENSE)(MIT)와 [models/LICENSE](https://github.com/asimov-archive/OSS26_FingerReader_lib/blob/main/src/finger_reader_lib/models/LICENSE)(Apache-2.0)를 참고하세요.
